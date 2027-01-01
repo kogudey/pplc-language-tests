@@ -1,0 +1,6 @@
+// rule: 3.12-19
+// error 5: a
+@rule.range(5, 9) type digit = int;
+class box {
+    digit a;
+}

@@ -1,0 +1,5 @@
+// rule: 9.5-1
+// error 5: printable
+interface printable { fn describe(): string; }
+class a { fn describe(): string { return ""; } }
+printable p = new a();

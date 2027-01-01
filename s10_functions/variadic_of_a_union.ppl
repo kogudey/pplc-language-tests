@@ -1,0 +1,10 @@
+// rule: 10.1-6
+// out: int string null
+type value = int|string|null;
+fn show(value ...values) {
+    foreach (values as i => v) {
+        echo i > 0 ? " " : "", if (v is) { int: "int"; string: "string"; null: "null"; };
+    }
+    echo "\n";
+}
+show(1, "a", null);

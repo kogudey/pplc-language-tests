@@ -1,0 +1,8 @@
+// rule: 5-1
+// out: a b 3
+fn say(string s, int v): int {
+    echo s, " ";
+    return v;
+}
+int r = say("a", 1) + say("b", 2);
+echo r, "\n";

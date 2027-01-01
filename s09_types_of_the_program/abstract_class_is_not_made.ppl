@@ -1,0 +1,4 @@
+// rule: 9.2-2
+// error 4: abstract
+abstract class a { }
+a x = new a();

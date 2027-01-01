@@ -1,0 +1,4 @@
+// rule: 10.2-1
+// error 4: a
+resource res { destruct { } }
+fn f(res a) { a = new res(); }

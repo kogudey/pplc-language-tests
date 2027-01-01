@@ -1,0 +1,4 @@
+// rule: 13.1-15
+// error 3: nothing.txt
+@embed("_data/nothing.txt")
+const string text;

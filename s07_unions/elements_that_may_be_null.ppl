@@ -1,0 +1,7 @@
+// rule: 7.8-17 7.8-18
+// out: null x null
+array<?string> a = [null, "x"];
+int i = 1;
+echo a[0] is string ? "" : "null", " ";
+if (a[i] is string) { echo a[i], " "; }
+echo a.get(9) is null ? "null" : "", "\n";

@@ -1,0 +1,4 @@
+// rule: 13.2-5
+// error 4: try
+fn f(): !int { return 1; }
+class a { static int n = try f(); }

@@ -1,0 +1,3 @@
+// rule: 11.4-1
+// error 3: shared
+class box { shared int n = 0; }

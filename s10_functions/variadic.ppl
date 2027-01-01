@@ -1,0 +1,6 @@
+// rule: 10.1-4 10.1-5 10.1-7 10.3-2
+// out: 6 0 9 19 1a
+fn sum(int ...values): int { return values.sum(); }
+fn label(string a, string b = "a", int ...rest): string { return rest.length + b; }
+array<int> xs = [4, 5];
+echo sum(1, 2, 3), " ", sum(), " ", sum(...xs), " ", sum(1, ...xs, 9), " ", label("x", "a", 3), "\n";

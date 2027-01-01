@@ -1,0 +1,7 @@
+// rule: 7.4-7
+// error 4: bool
+fn give(): int|string|bool { return 1; }
+if (v = give() is) {
+    int: echo v;
+    string: echo v;
+}

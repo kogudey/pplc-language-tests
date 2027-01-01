@@ -1,0 +1,4 @@
+// rule: 10.1-12
+// error 4: f
+fn f(int a) { }
+fn f(string a) { }

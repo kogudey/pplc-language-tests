@@ -1,0 +1,12 @@
+// rule: 5.4-11 5.4-12 5.4-13 5.4-17
+// out: 3 3 93
+@rule.range(0, 9) type digit = int;
+@rule.range(0, 99) type two = int;
+@rule.range(0, 32767) type slot = int;
+fn f(uint32 h, digit a): string {
+    digit low = int(h % 10u32);
+    slot s = int(h >> 17);
+    two t = a * 10 + low;
+    return low + " " + s + " " + t;
+}
+echo f(393223u32, 9), "\n";

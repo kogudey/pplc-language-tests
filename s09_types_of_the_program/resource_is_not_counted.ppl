@@ -1,0 +1,9 @@
+// rule: 9.6-11 9.6-12
+// out: closed end
+resource res { destruct { echo "closed "; } }
+class box { construct(readonly res r) { } }
+res r = new res();
+box b = new box(r);
+close r;
+echo "end\n";
+discard b;

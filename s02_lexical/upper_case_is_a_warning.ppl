@@ -1,0 +1,4 @@
+// rule: 2.2-5 2.2-6
+// warning 3: myCount
+int myCount = 1;
+echo myCount;

@@ -1,0 +1,4 @@
+// rule: 5.17-5
+// error 4: a matrix goes with a matrix or a number
+matrix<int> a = matrix(1, 1);
+a = a + [1];

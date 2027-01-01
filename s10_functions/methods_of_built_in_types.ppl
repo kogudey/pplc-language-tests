@@ -1,0 +1,5 @@
+// rule: 10.7-1 5.9-1
+// out: abc 2 3
+array<int> ids = [1, 2];
+ids.push(3);
+echo "ABC".lower(), " ", ids.filter(fn(int x): bool => x > 1).length, " ", 3.max(2), "\n";

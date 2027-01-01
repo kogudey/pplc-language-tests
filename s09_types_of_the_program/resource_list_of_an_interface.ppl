@@ -1,0 +1,9 @@
+// rule: 9.8-1
+// out: 9 3 ~3 ~9
+interface shape { fn area(): int; }
+resource square implements shape { fn area(): int { return 9; } destruct { echo "~9\n"; } }
+resource circle implements shape { fn area(): int { return 3; } destruct { echo "~3 "; } }
+resource_list<shape> all = new resource_list<shape>();
+all.add(new square());
+all.add(new circle());
+foreach (all as s) { echo s.area(), " "; }

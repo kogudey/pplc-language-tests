@@ -1,0 +1,12 @@
+// rule: 11.2-2
+// error 12: error
+fn good() { }
+fn bad(): !void { }
+thread<void> a = spawn good();
+thread<void> b = spawn good();
+wait a, b;
+array<thread<void>> all = [];
+all.push(spawn good());
+wait all;
+thread<!void> c = spawn bad();
+wait c;

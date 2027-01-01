@@ -1,0 +1,10 @@
+// rule: 7.8-10
+// warning 6: try
+fn sum(array<int> a): !int {
+    int s = 0;
+    for (int i = 0; i < a.length; i++) {
+        s += try a[i];
+    }
+    return s;
+}
+discard sum([1]);

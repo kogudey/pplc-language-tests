@@ -1,0 +1,6 @@
+// rule: 3.12-18
+// panic 5: digit
+@rule.range(0, 9) type digit = int;
+digit d = 9;
+d++;
+echo d;

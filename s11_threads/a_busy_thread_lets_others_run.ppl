@@ -1,0 +1,11 @@
+// rule: 11.10-5
+// out: stopped
+import std.time;
+fn spin(atomic<bool> stop) { while (!stop.load()) { } }
+fn end(atomic<bool> stop) { time.sleep(20ms); stop.store(true); }
+atomic<bool> stop;
+array<thread<void>> all = [];
+foreach (range(1, 300) as i) { all.push(spawn spin(stop)); }
+all.push(spawn end(stop));
+wait all;
+echo "stopped\n";

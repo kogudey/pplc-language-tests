@@ -1,0 +1,8 @@
+// rule: 3.7-4 3.7-5
+// out: 2 null 0 7
+array<int> a = [1, 2];
+map<string, int> m = [];
+echo a.get(1) ?? 0, " ", a.get(5) is null ? "null" : "", " ", m.get("a", 0), " ";
+m["a"] = 5;
+m["a"] = 7;
+echo m.get("a", 0), "\n";

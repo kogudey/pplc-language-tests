@@ -1,0 +1,5 @@
+// rule: 5.3-1
+// error 5: `+`
+int a = 1;
+float b = 2.0;
+echo a + b;

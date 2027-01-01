@@ -1,0 +1,15 @@
+// rule: 11.11-1 11.11-2 11.11-6
+// out: 2 true
+shared class stats {
+    private map<string, int> hits = [];
+    fn add(string k) { this.hits[k] = this.count(k) + 1; }
+    fn count(string k): int { return this.hits.get(k, 0); }
+}
+fn work(shared stats s) { s.add("x"); }
+shared stats s = new stats();
+thread<void> a = spawn work(s);
+thread<void> b = spawn work(s);
+wait a, b;
+echo s.count("x"), " ";
+lock (s) { if (s.count("y") == 0) { s.add("y"); } }
+echo s.count("y") == 1, "\n";

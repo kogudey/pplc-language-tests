@@ -1,0 +1,9 @@
+// rule: 2.2-6
+// out: ab
+const string TOP = "a";
+fn f(string top): string {
+    const string TREE = "b";
+    fn(string): string g = fn(string tree): string { return tree; };
+    return top + g(TREE);
+}
+echo f(TOP), "\n";

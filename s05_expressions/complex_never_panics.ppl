@@ -1,0 +1,6 @@
+// rule: 5.16-3 5.16-5
+// out: true 2
+record pair { complex a; }
+complex z = complex(1.0, 0.0) / complex(0.0, 0.0);
+array<complex> all = [z, z];
+echo pair(a: complex(1.0, 2.0)) == pair(a: complex(1.0, 2.0)), " ", all.length, "\n";

@@ -1,0 +1,6 @@
+// rule: 9.6-10
+// out: end b a 
+resource part { string name; construct(string n) { this.name = n; } destruct { echo this.name, " "; } }
+class app { static part a = new part("a"); static part b = new part("b"); }
+discard app.a.name + app.b.name;
+echo "end ";

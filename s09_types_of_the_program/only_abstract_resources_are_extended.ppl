@@ -1,0 +1,4 @@
+// rule: 9.6-3
+// error 4: a
+resource a { destruct { } }
+resource b extends a { destruct { } }

@@ -1,0 +1,14 @@
+// rule: 7.2-8 7.2-14
+// error 12: outer
+class node { public ?node next = null; int n = 1; }
+fn inner(node a) { a.next = null; }
+fn outer(node a) { inner(a); }
+fn nothing(node a) { a.n = 2; }
+fn f(node a) {
+    if (a.next is node) {
+        nothing(a);
+        echo a.next.n;
+        outer(a);
+        echo a.next.n;
+    }
+}

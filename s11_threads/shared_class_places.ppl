@@ -1,0 +1,28 @@
+// rule: 11.11-4 11.11-5
+// out: 3 2 true 1 0
+shared class log {
+    private array<string> lines = [];
+    fn add(string s) { this.lines.push(s); }
+    fn all(): array<string> { return this.lines; }
+}
+shared class hub {
+    private array<shared log> logs = [];
+    fn join(shared log l) { this.logs.push(l); }
+    fn members(): array<shared log> { return this.logs; }
+}
+class owner {
+    shared log mine;
+    construct(shared log l) { this.mine = l; }
+}
+fn make(): shared log { return new log(); }
+fn count(?shared log l): int { return l?.all().length ?? 0; }
+shared auto a = make();
+owner o = new owner(a);
+o.mine.add("x");
+shared hub h = new hub();
+h.join(a);
+h.join(new log());
+foreach (h.members() as l) { l.add("y"); }
+array<string> copy = a.all();
+copy.push("only here");
+echo copy.length, " ", a.all().length, " ", a is log, " ", h.members().last()?.all().length ?? 9, " ", count(null), "\n";

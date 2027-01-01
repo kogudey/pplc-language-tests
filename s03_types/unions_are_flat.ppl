@@ -1,0 +1,11 @@
+// rule: 3.4-2 3.4-5
+// out: 5
+type a = int|(string|null);
+type b = ?(int|string);
+type c = null|string|int|int;
+fn f(a x): b { return x; }
+fn g(b x): c { return x; }
+c r = g(f(5));
+if (r is int) {
+    echo r, "\n";
+}

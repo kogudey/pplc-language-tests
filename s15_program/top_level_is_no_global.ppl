@@ -1,0 +1,4 @@
+// rule: 15.3-7
+// error 4: n
+int n = 1;
+fn f(): int { return n; }

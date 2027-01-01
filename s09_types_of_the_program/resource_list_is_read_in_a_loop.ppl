@@ -1,0 +1,14 @@
+// rule: 9.8-3
+// out: 2a 2b end
+resource db { string name; construct(string n) { this.name = n; } destruct { } }
+resource pool {
+    resource_list<db> all = new resource_list<db>();
+    fn size(): int { return this.all.length; }
+    fn show() { foreach (this.all as d) { echo this.size(), d.name, " "; } }
+    destruct { }
+}
+pool p = new pool();
+p.all.add(new db("a"));
+p.all.add(new db("b"));
+p.show();
+echo "end\n";

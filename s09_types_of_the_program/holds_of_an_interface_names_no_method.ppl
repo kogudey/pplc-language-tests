@@ -1,0 +1,6 @@
+// rule: 9.6-23
+// error 6: only of a resource
+interface conn { fn exec(): int; }
+resource db implements conn { fn exec(): int { return 1; } destruct { } }
+resource part { destruct { } }
+extend conn { @holds(this, exec) fn begin(): part { return new part(); } }

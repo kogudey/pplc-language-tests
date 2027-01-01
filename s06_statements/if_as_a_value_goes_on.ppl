@@ -1,0 +1,7 @@
+// rule: 6.6-8
+// out: 3 true 3
+int n = 1;
+int a = if (n ==) { 1: "one"; default: "more"; }.length;
+bool b = if (n ==) { 1: 5; default: 6; } == 5;
+int c = (if { n == 1: 1; default: 2 }) + 2;
+echo a, " ", b, " ", c, "\n";

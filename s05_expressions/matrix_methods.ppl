@@ -1,0 +1,36 @@
+// rule: 5.17-2 5.17-4 5.17-5 5.17-6
+// out: 1.0 4.0 2.0 5.0 3.0 6.0 | 14.0 32.0 32.0 77.0
+// out: 15.0 9.0 1.0 6.0 21.0
+// out: 9.0 0.5 7.0 4.0 0.25 6.0 | 1.0 4.0 2.0 5.0 3.0 6.0
+// out: -8.0 0.5 -6.0 -3.0 0.75 -5.0
+// out: 0 1 0 0 | 3 0 1 0 | false
+fn all<T>(matrix<T> m): string {
+    array<string> out = [];
+    for (int i = 0; i < m.rows; i++) {
+        for (int j = 0; j < m.cols; j++) {
+            out.push("" + m[i, j]);
+        }
+    }
+    return out.join(" ");
+}
+matrix<float> a = matrix.of([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]]);
+matrix<float> b = a.transposed();
+echo all(b), " | ", all(a.dot(b)), "\n";
+echo a.row(1).sum(), " ", a.column(2).sum(), " ", a.min(), " ", a.max(), " ", a.sum(), "\n";
+a.set_row(0, [9.0, 8.0, 7.0]);
+a.set_column(1, [0.5, 0.25]);
+echo all(a), " | ", all(b), "\n";
+echo all(-a + 1), "\n";
+class board {
+    matrix<int> now = matrix(2, 2);
+    array<matrix<int>> before = [];
+}
+board x = new board();
+x.now[0, 1]++;
+x.before.push(x.now);
+x.now[0, 0] += 3;
+x.now[1, 0] = x.now[0, 1];
+x.now[0, 1] -= 1;
+foreach (x.before as m) {
+    echo all(m), " | ", all(x.now), " | ", m == x.now, "\n";
+}

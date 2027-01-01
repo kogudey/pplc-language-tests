@@ -1,0 +1,6 @@
+// rule: 2.7-1
+// out: 1 one
+int a = 1;
+if (a == 1) { echo a, " "; }
+string s = if (a ==) { 1: "one"; default: "more"; }
+echo s, "\n";

@@ -1,0 +1,11 @@
+// rule: 9.1-3 9.1-4 9.1-6
+// out: 3 0 || hi 7 true false
+const int size = 2;
+record inbox { int count; string[3] messages; int[size] n = [7, 8]; }
+inbox a = inbox(count: 0);
+inbox b = a;
+b.messages[2] = "hi";
+int sum = 0;
+foreach (a.n as x) { sum += x; }
+echo a.messages.length, " ", a.count, " |", a.messages[2], "| ", b.messages[2], " ", sum - 8, " ";
+echo a == inbox(count: 0), " ", a == b, "\n";

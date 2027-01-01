@@ -1,0 +1,4 @@
+// rule: 5.7-1
+// panic 4: shift
+int n = 64;
+echo 1 << n;

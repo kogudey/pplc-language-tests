@@ -1,0 +1,9 @@
+// rule: 13.3-2 13.3-4 13.3-7
+// out: x null
+import std.reflect;
+attribute record mark { string text; }
+attribute record other { string text = ""; }
+@mark(text: "x")
+class a { }
+?mark m = reflect.of(a).attribute(mark);
+echo m?.text ?? "", " ", reflect.of(a).attribute(other) is null ? "null" : "", "\n";

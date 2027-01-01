@@ -1,0 +1,7 @@
+// rule: 9.6-21
+// error 7: d
+resource result { destruct { } }
+resource db { @holds(this) fn query(): result { return new result(); } destruct { } }
+result r = new result();
+db d = new db();
+r = d.query();

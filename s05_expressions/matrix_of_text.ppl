@@ -1,0 +1,3 @@
+// rule: 5.17-1
+// error 3: a matrix holds numbers
+matrix<string> a = matrix.of([["a"]]);

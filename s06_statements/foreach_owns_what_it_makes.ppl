@@ -1,0 +1,25 @@
+// rule: 6.3-11 9.8-2
+// out: 1a2 ~cursor 1 ~list-3 ~list-2 ~list-1 2
+import std.iter;
+resource cursor implements iter.iterator<int> {
+    int at = 0;
+    fn next(): int|iter.end { this.at++; return this.at > 2 ? iter.end() : this.at; }
+    destruct { echo "~cursor "; }
+}
+resource db {
+    int n;
+    construct(int n) { this.n = n; }
+    fn exec(): int { return 2; }
+    fn name(): string { return "a"; }
+    @holds(this, exec) fn query(): !cursor { return new cursor(); }
+    destruct { if (this.n > 0) { echo "~list-", this.n, " "; } }
+}
+fn made(): resource_list<db> {
+    resource_list<db> l = new resource_list<db>();
+    foreach (range(1, 3) as i) { l.add(new db(i)); }
+    return l;
+}
+db d = new db(0);
+foreach (try d.query() as x) { echo x, x == 1 ? d.name() : " "; }
+foreach (made() as x) { echo x.n, " "; if (x.n == 1) { break; } }
+echo d.exec(), "\n";

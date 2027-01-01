@@ -1,0 +1,5 @@
+// rule: 2.5-2
+// out: -6 7 null
+~int a = null;
+int|string|null b = null;
+echo ~5, " ", 5 | 2, " ", b is null && a is null ? "null" : "", "\n";

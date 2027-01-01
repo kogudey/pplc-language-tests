@@ -1,0 +1,11 @@
+// rule: 11-1 11.1-1 11.1-2 11.2-1 11.2-3
+// out: 6 0 2 4 done
+fn double(int n): int { return n * 2; }
+thread<int> t = spawn double(3);
+array<thread<int>> all = [];
+foreach (range(0, 2) as i) { all.push(spawn double(i)); }
+thread<void> v = spawn { discard double(1); };
+wait v;
+echo wait t;
+foreach (wait all as n) { echo " ", n; }
+echo " done\n";

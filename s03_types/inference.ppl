@@ -1,0 +1,9 @@
+// rule: 3.10-1
+// out: 3 2.5
+auto n = 3;
+auto x = 2.5;
+int same = n;
+float other = x;
+fn nothing() { return; }
+nothing();
+echo same, " ", other, "\n";

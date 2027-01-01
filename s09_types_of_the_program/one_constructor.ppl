@@ -1,0 +1,6 @@
+// rule: 9.2-13
+// error 5: construct
+class a {
+    construct() { }
+    construct(int x) { }
+}

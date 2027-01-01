@@ -1,0 +1,11 @@
+// rule: 13.3-3
+// out: 5 null
+import std.reflect;
+interface binary(int a, int b): int;
+interface unary(int a): int;
+class numbers { static fn plus(int a, int b): int { return a + b; } }
+foreach (reflect.of(numbers).methods() as m) {
+    ?binary f = m.function<binary>();
+    if (f is binary) { echo f(2, 3), " "; }
+    echo m.function<unary>() is null ? "null" : "", "\n";
+}

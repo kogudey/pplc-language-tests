@@ -1,0 +1,13 @@
+// rule: 3.2-1
+// out: Hello Ada, 3 of 7: on, max 9, {x}
+record user { string name; }
+enum state: string { active = "on"; gone = "off"; }
+const int most = 9;
+class box {
+    int n = 3;
+    static int all = 7;
+    fn text(user u): string {
+        return "Hello {u.name}, {this.n} of {box.all}: {state.active.value}, max {most}, \{x}";
+    }
+}
+echo new box().text(user(name: "Ada")), "\n";

@@ -1,0 +1,4 @@
+// rule: 10.3-4
+// error 4: error
+fn f(): !int { return 1; }
+f();

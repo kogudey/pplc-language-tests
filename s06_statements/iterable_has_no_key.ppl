@@ -1,0 +1,8 @@
+// rule: 6.3-8
+// error 8: key
+import std.iter;
+class none implements iter.iterable<int>, iter.iterator<int> {
+    fn iterate(): iter.iterator<int> { return this; }
+    fn next(): int|iter.end { return iter.end(); }
+}
+foreach (new none() as i => x) { }

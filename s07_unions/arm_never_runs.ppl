@@ -1,0 +1,9 @@
+// rule: 7.4-6
+// error 8: never run
+error record gone {}
+fn give(): int|gone { return 1; }
+if (v = give() is) {
+    int: echo v;
+    error: echo "e";
+    gone: echo "g";
+}

@@ -1,0 +1,4 @@
+// rule: 9.6-5
+// error 4: move
+resource a { destruct { } }
+fn keep(a x): a { return x; }

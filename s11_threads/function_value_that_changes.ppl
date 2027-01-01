@@ -1,0 +1,8 @@
+// rule: 11.1-5
+// error 7: through `f`
+class box { int n = 1; }
+box b = new box();
+fn run(fn(int): int f): int { return f(1); }
+auto f = fn(int x): int { b.n = x; return x; } using (b);
+thread<int> t = spawn run(f);
+echo wait t;

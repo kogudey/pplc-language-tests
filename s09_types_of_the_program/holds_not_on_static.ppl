@@ -1,0 +1,7 @@
+// rule: 9.6-23
+// error 5: holds
+resource result { destruct { } }
+resource db {
+    @holds(d) static fn query(db d): result { return new result(); }
+    destruct { }
+}

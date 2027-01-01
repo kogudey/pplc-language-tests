@@ -1,0 +1,17 @@
+// rule: 4.8-1 4.8-2 4.8-3 4.8-4 4.8-5 4.8-6
+// out: /a GET /b POST
+import std.reflect;
+attribute record route { string path; string method = "GET"; }
+class users {
+    @route(path: "/a")
+    @route(path: "/b", method: "POST")
+    fn show(): int { return 1; }
+}
+route plain = route(path: "/a");
+string out = plain.path;
+foreach (reflect.of(users).methods() as m) {
+    foreach (m.attributes(route) as r) {
+        out += r.path == plain.path ? " " + r.method : " " + r.path + " " + r.method;
+    }
+}
+echo out, "\n";

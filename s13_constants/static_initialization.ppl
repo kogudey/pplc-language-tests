@@ -1,0 +1,6 @@
+// rule: 13.2-1 13.2-2 13.2-3
+// out: a b block start 3
+fn say(string s, int n): int { echo s, " "; return n; }
+class second { static int b = say("b", first.a + 1); static { second.b += 1; echo "block "; } }
+class first { static int a = say("a", 1); }
+echo "start ", second.b, "\n";

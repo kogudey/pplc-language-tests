@@ -1,0 +1,2 @@
+import _parts._shout;
+fn text(string s): string { return s.shout(); }

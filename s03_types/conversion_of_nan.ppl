@@ -1,0 +1,4 @@
+// rule: 3.11-7
+// panic 4: int
+float zero = 0.0;
+echo int(zero / zero);

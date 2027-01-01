@@ -1,0 +1,6 @@
+// rule: 3.12-20 3.12-8
+// out: 0.5 error error
+@rule.range(0.0, 1.0) type ratio = float;
+float zero = 0.0;
+ratio r = 0.5;
+echo r, " ", ratio.checked(zero / zero) is error ? "error" : "", " ", ratio.checked(1.0 / zero) is error ? "error" : "", "\n";

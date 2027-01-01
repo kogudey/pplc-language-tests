@@ -1,0 +1,5 @@
+// rule: 9.2-3
+// error 4: destruct
+class a {
+    destruct { }
+}

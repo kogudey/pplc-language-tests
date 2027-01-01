@@ -1,0 +1,6 @@
+// rule: 11.11-8
+// error 5: lock
+shared class a { fn f(): int { return 1; } }
+shared class b {
+    fn g(shared a x): int { return x.f(); }
+}

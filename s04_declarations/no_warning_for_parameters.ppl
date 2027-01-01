@@ -1,0 +1,4 @@
+// rule: 4.9-5
+// out: 2
+fn f(int unused): int { return 2; }
+foreach ([1] as i => x) { echo f(0), "\n"; }

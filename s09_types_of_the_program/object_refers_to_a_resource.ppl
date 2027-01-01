@@ -1,0 +1,15 @@
+// rule: 9.2-4 9.2-5 9.6-12
+// out: 1 1 closed
+resource db {
+    int n = 1;
+    fn get(): int { return this.n; }
+    destruct { echo "closed\n"; }
+}
+class row { construct(private readonly db db) { } fn get(): int { return this.db.get(); } }
+db d = new db();
+row a = new row(d);
+{
+    row b = new row(d);
+    echo b.get(), " ";
+}
+echo a.get(), " ";

@@ -1,0 +1,16 @@
+// rule: 9.8-1 9.8-2
+// out: ~old 2 2new 1one new false ~new true one ~one 
+resource db {
+    string name;
+    construct(string n) { this.name = n; }
+    destruct { echo "~", this.name, " "; }
+}
+resource_map<int, db> m = new resource_map<int, db>();
+m.set(2, new db("old"));
+m.set(1, new db("one"));
+m.set(2, new db("new"));
+echo m.length, " ";
+foreach (m.keys().sorted().reversed() as k) { if (m.has(k)) { echo k, (try m[k]).name, " "; } }
+echo (try m[2]).name, " ", m[5] is db, " ";
+echo m.remove(2), " ";
+foreach (m as k => d) { echo d.name, " "; }

@@ -1,0 +1,9 @@
+// rule: 7.2-13
+// error 6: narrowed
+class box { public ?string name = "a"; }
+fn f(box b): fn(): int {
+    if (b.name is string) {
+        return fn(): int => b.name.length;
+    }
+    return fn(): int => 0;
+}

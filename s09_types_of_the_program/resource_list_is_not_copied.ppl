@@ -1,0 +1,7 @@
+// rule: 9.8-5
+// error 6: move
+// error 7: sort
+resource db { destruct { } }
+resource_list<db> a = new resource_list<db>();
+resource_list<db> b = a;
+b.sort();

@@ -1,0 +1,10 @@
+// rule: 5.11-1 7.3-1 7.3-2 7.3-3
+// out: int 5 text ab not
+fn show(int|string x) {
+    if (x is int) { echo "int ", x + 1, " "; } else { echo "text ", x + "b", " "; }
+}
+show(4);
+show("a");
+fn give(): int|string { return "z"; }
+int|string y = give();
+if (!(y is int)) { echo "not\n"; }

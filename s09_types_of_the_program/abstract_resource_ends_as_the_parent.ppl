@@ -1,0 +1,13 @@
+// rule: 9.6-3
+// out: child! base.
+abstract resource base {
+    fn name(): string { return "base."; }
+    destruct { echo this.name(); }
+}
+resource child extends base {
+    private string mine = "child! ";
+    fn name(): string { return this.mine; }
+    destruct { echo this.name(); }
+}
+{ child c = new child(); }
+echo "\n";

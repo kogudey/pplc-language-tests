@@ -1,0 +1,6 @@
+// rule: 5.15-1 5.15-2 5.15-5 5.15-7
+// out: 10,40,90 12,24,36 140.0 10.0
+array<float> p = [10.0, 20.0, 30.0];
+array<float> q = [1.0, 2.0, 3.0];
+fn show(array<float> x): string { return x.map(fn(float n) => "{n}").join(","); }
+echo show(p * q).replace(".0", ""), " ", show(p * 1.2).replace(".0", ""), " ", p.dot(q), " ", p.min(), "\n";

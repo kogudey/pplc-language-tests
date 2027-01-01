@@ -1,0 +1,4 @@
+// rule: 3.2-1
+// error 4: {
+array<int> a = [1];
+echo "{a.first()}";

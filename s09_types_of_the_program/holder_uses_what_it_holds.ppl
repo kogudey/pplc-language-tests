@@ -1,0 +1,26 @@
+// rule: 9.2-9
+// out: begin a: b: rollback a: rollback end
+// panic 14: held
+interface conn { fn exec(string s): !void; }
+resource db implements conn { fn exec(string s): !void { echo s, " "; return; } destruct { } }
+class link { construct(readonly conn c) { } }
+resource part implements conn {
+    private link at;
+    construct(link at) { this.at = at; }
+    fn exec(string s): !void { try this.at.c.exec(s); return; }
+    destruct { discard this.at.c.exec("rollback"); }
+}
+extend conn { @holds(this) fn begin(): part { return new part(new link(this)); } }
+class user { construct(readonly db d) { } fn go(): !void { try this.d.exec("past it"); return; } }
+db d = new db();
+user u = new user(d);
+try d.exec("begin");
+{
+    part p = d.begin();
+    try p.exec("a:");
+    { part q = p.begin(); try q.exec("b:"); }
+    try p.exec("a:");
+}
+echo "end\n";
+part p = d.begin();
+try u.go();

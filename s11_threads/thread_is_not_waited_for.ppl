@@ -1,0 +1,6 @@
+// rule: 11.3-1
+// error 5: t
+fn one(): int { return 1; }
+fn f() {
+    thread<int> t = spawn one();
+}

@@ -1,0 +1,4 @@
+// rule: 15.3-4 15.3-3
+// out: true
+import std.process;
+echo process.args().length == 1, "\n";

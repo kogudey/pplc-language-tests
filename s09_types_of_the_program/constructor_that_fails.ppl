@@ -1,0 +1,15 @@
+// rule: 9.6-2
+// out: open closed error no file, 
+resource inner { destruct { echo "closed "; } }
+resource file {
+    private inner i = new inner();
+    int n;
+    construct(string path): !void {
+        if (path == "") { return error("no file"); }
+        this.n = 1;
+    }
+    destruct { echo "never"; }
+}
+echo "open ";
+!file f = new file("");
+if (f is error) { echo "error ", f.message, ", "; }

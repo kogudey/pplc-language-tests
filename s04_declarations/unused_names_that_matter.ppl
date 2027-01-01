@@ -1,0 +1,14 @@
+// rule: 4.9-2 4.9-5
+// warning 7: `a` is declared but never used
+resource res { destruct { } }
+class box { }
+fn work(): int { return 1; }
+fn f(int parameter) {
+    int a = 1;
+    int b = 2;
+    discard b;
+    res r = new res();
+    box o = new box();
+    foreach ([1] as i => x) { }
+}
+f(1);

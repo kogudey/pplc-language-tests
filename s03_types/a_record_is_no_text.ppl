@@ -1,0 +1,4 @@
+// rule: 3.2-5 3.2-11
+// error 4: `+`
+record point { int x; }
+echo "p" + point(x: 1);

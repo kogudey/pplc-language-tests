@@ -1,0 +1,10 @@
+// rule: 10.5-1 10.5-4 10.5-6
+// out: 3 6 -1 9
+interface binary(int a, int b): int;
+fn times(int x, int y): int { return x * y; }
+fn add(int first, int second): int { return first + second; }
+fn call(fn(int, int): int f): int { return f(2, 3); }
+binary a = add;
+binary b = times;
+binary c = fn(int p, int q): int => p - q;
+echo a(1, 2), " ", call(b), " ", call(c), " ", call(fn(int p, int q) => p ** q + 1), "\n";

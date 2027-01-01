@@ -1,0 +1,4 @@
+// rule: 15.2-2
+// error 4: private
+class a { private static int n = 1; }
+echo a.n;

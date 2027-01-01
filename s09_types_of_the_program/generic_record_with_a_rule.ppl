@@ -1,0 +1,12 @@
+// rule: 9.1-15 3.12-1
+// out: 4 7
+// panic 12: 
+record pair<A, B> { A a; B b; }
+fn fits(pair<int, int> p): bool { return p.a < p.b; }
+@rule.check(fits)
+type span = pair<int, int>;
+fn length(span s): int { return s.b - s.a; }
+echo length(span(pair(a: 1, b: 5))), " ";
+pair<int, int> z = pair(a: 7, b: 1);
+echo z.a, "\n";
+discard span(z);

@@ -1,0 +1,5 @@
+// rule: 11.4-8 11.4-7
+// panic 4: already holds the lock
+static shared int n = 0;
+fn once() { lock n { n += 1; } }
+lock n { once(); }

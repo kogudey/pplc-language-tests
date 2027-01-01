@@ -1,0 +1,9 @@
+// rule: 10.9-4
+// out: 5
+fn where(int n, code_place at = caller_place()): int { return at.line; }
+fn twice(int n): int {
+    return where(n);
+}
+interface asks(int n): int;
+asks f = twice;
+echo f(1), "\n";

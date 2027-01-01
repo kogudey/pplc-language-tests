@@ -1,0 +1,8 @@
+// rule: 11.8-4
+// error 4: default
+channel<int> a = channel<int>(capacity: 1);
+select {
+    ?int n = a.receive(): echo "?";
+    timeout 5s: echo "?";
+    default: echo "?";
+}

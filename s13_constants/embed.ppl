@@ -1,0 +1,10 @@
+// rule: 13.1-6 13.1-8 13.1-9 13.1-11 13.1-12 13.1-13 13.1-14 3.2-10
+// out: 6 hello test 10
+record config { string name; int size = 10; }
+@embed("_data/hello.txt")
+const bytes raw;
+@embed("_data/hello.txt")
+const string text;
+@embed("_data/config.json")
+const config conf;
+echo raw.length, " ", text.trim(), " ", conf.name, " ", conf.size, "\n";

@@ -1,0 +1,4 @@
+// rule: 3.11-7
+// panic 4: int8
+int n = 300;
+echo int8(n);

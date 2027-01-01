@@ -1,0 +1,4 @@
+// rule: 5.9-2
+// out: Hi, Ada Hello, Bob
+fn greet(string name, string greeting = "Hello"): string { return "{greeting}, {name}"; }
+echo greet("Ada", greeting: "Hi"), " ", greet(name: "Bob"), "\n";

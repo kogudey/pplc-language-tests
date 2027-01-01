@@ -1,0 +1,10 @@
+// rule: 10.9-1 10.9-2 10.9-3
+// out: caller_place.ppl 8 save
+fn log_insert(string table, code_place at = caller_place()) {
+    echo at.file.split("/").last() ?? "", " ", at.line, " ", at.function, "\n";
+}
+fn insert(string table, code_place at = caller_place()) { log_insert(table, at); }
+fn save() {
+    insert("user");
+}
+save();

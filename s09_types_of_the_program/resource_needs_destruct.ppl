@@ -1,0 +1,3 @@
+// rule: 9.6-1
+// error 3: destruct
+resource a { int n = 1; }

@@ -1,0 +1,6 @@
+// rule: 3.12-22
+// error 5: percent
+@rule.range(0, 100) type percent = int32;
+extern c {
+    fn abs(cint n): percent;
+}

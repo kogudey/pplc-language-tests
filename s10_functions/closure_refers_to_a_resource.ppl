@@ -1,0 +1,9 @@
+// rule: 10.4-4 9.6-13
+// out: 1 2 closed
+// panic 6: r
+resource res { int n = 0; fn up(): int { this.n += 1; return this.n; } destruct { echo "closed\n"; } }
+res r = new res();
+auto f = fn(): int => r.up();
+echo f(), " ", f(), " ";
+close r;
+echo f();

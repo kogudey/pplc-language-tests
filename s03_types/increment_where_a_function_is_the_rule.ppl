@@ -1,0 +1,6 @@
+// rule: 3.12-18 3.12-34
+// error 6: `++`
+fn even(int n): bool { return n % 2 == 0; }
+@rule.check(even) type pair = int;
+pair p = pair(2);
+p++;

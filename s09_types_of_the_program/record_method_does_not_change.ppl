@@ -1,0 +1,6 @@
+// rule: 9.1-12
+// error 5: this
+record a {
+    int n;
+    fn up() { this.n = 2; }
+}

@@ -1,0 +1,18 @@
+// rule: 11.4-1 11.4-4 11.4-5 11.4-6
+// out: 4000 4000 4000
+shared map<string, int> hits = [];
+shared int total = 0;
+fn work(shared map<string, int> h, shared int t) {
+    for (int i = 0; i < 1000; i++) {
+        lock (t, h) {
+            h["a"] = h.get("a", 0) + 1;
+            t += 1;
+            if (i % 2 == 0) { continue; }
+        }
+    }
+}
+array<thread<void>> all = [];
+foreach (range(1, 4) as i) { all.push(spawn work(hits, total)); }
+wait all;
+lock read hits { echo hits.get("a", 0), " "; }
+lock (hits, total) { echo hits.get("a", 0), " ", total, "\n"; }

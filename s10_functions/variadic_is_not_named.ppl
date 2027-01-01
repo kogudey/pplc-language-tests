@@ -1,0 +1,5 @@
+// rule: 10.3-2
+// error 5: values
+fn sum(int ...values): int { return values.sum(); }
+array<int> xs = [1];
+echo sum(values: xs);

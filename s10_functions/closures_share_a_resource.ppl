@@ -1,0 +1,18 @@
+// rule: 10.4-4
+// out: 1 2 13 4 closed
+resource res {
+    int n = 0;
+    fn up(): int { this.n += 1; return this.n; }
+    fn later(): fn(): int { return fn(): int => this.up(); }
+    destruct { echo "closed\n"; }
+}
+fn all(array<fn(): int> fs): int { int s = 0; foreach (fs as f) { s = s * 10 + f(); } return s; }
+{
+    res r = new res();
+    auto f = fn(): int => r.up();
+    echo f(), " ", r.later()(), " ";
+    auto g = fn(int k): int { r.n = k; return f(); } using (r, f);
+    echo g(12), " ";
+    r.n = 3;
+    echo all([f]), " ";
+}

@@ -1,0 +1,5 @@
+// rule: 4.8-8 4.8-7
+// out: 1 2
+int attribute = 1;
+int range = 2;
+echo attribute, " ", range, "\n";

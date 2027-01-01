@@ -1,0 +1,4 @@
+// rule: 13.1-7
+// error 3: embed
+@embed("_data/hello.txt")
+static string text = "";

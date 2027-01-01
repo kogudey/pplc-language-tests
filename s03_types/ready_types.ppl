@@ -1,0 +1,6 @@
+// rule: 3.12-40
+// out: ada@example.net false
+import std.types;
+string a = "ada@example.net";
+string b = "ada";
+echo types.email(a), " ", types.email.checked(b) is types.email, "\n";

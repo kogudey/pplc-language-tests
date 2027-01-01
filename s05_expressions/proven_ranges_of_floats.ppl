@@ -1,0 +1,8 @@
+// rule: 5.4-14
+// out: 0.25
+// error 8: ratio
+@rule.range(0.0, 1.0) type ratio = float;
+ratio a = 0.5;
+ratio b = a * a;
+echo b, "\n";
+ratio c = a / 2.0;

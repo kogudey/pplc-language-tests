@@ -1,0 +1,6 @@
+// rule: 9.6-3
+// exit: 101
+// stderr: abstract method
+abstract resource base { abstract fn name(): string; destruct { echo this.name(); } }
+resource child extends base { fn name(): string { return "c"; } destruct { } }
+{ child c = new child(); }

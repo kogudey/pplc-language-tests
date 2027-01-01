@@ -1,0 +1,4 @@
+// rule: 9.6-3
+// error 4: may fail
+abstract resource base { construct(): !void { } destruct { } }
+resource child extends base { construct() { } destruct { } }

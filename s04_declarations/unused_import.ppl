@@ -1,0 +1,4 @@
+// rule: 4.9-4
+// warning 3: std.time
+import std.time;
+echo "a";

@@ -1,0 +1,14 @@
+// rule: 5.8-4 5.8-5 5.8-6 5.8-9
+// out: Ada none
+// out: called
+class user {
+    public string name = "Ada";
+    fn hello(string s) { echo s, "\n"; }
+}
+fn say(string s): string { return s; }
+fn find(bool yes): ?user { return yes ? new user() : null; }
+?user a = find(true);
+?user b = find(false);
+echo a?.name ?? "none", " ", b?.name ?? "none", "\n";
+b?.hello(say("not called"));
+a?.hello(say("called"));

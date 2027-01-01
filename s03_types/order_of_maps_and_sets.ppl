@@ -1,0 +1,10 @@
+// rule: 3.7-1
+// out: z a m new sale
+map<string, int> m = ["z" => 1, "a" => 2];
+m["m"] = 3;
+m["z"] = 9;
+foreach (m as k => v) {
+    echo k, " ";
+}
+set<string> s = set("new", "sale", "new");
+echo s.to_array().join(" "), "\n";

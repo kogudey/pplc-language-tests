@@ -1,0 +1,4 @@
+// rule: 2.7-1
+// error 3: ;
+int a = 1
+echo a;

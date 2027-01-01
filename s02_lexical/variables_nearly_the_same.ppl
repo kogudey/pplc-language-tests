@@ -1,0 +1,6 @@
+// rule: 2.2-9
+// error 4: user_name
+fn f(string username) {
+    string user_name = "a";
+    echo username, user_name;
+}

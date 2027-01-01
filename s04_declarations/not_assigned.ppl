@@ -1,0 +1,8 @@
+// rule: 4.1-2
+// error 8: a
+fn yes(): bool { return true; }
+int a;
+if (yes()) {
+    a = 1;
+}
+echo a;

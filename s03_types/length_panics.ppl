@@ -1,0 +1,6 @@
+// rule: 3.12-25
+// panic 6: phone
+@rule.length(7, 20) type phone = string;
+string s = "12";
+s = s + s;
+echo phone(s);

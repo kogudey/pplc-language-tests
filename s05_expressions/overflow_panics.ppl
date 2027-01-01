@@ -1,0 +1,5 @@
+// rule: 5.4-1 8.5-6
+// panic 4: overflow
+int a = 9223372036854775807;
+int b = a + 1;
+echo b;

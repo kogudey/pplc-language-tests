@@ -1,0 +1,11 @@
+// rule: 3.12-14 3.12-21
+// out: 24000 24000 12000 36000
+@rule.range(1000, 100000)   type salary = int;
+@rule.range(12000, 1200000) type yearly = int;
+salary a = 2000;
+yearly y = a * 12;
+array<salary> months = [1000, 3000];
+array<yearly> all = months * 12;
+echo y, " ", yearly(a * 12);
+foreach (all as x) { echo " ", x; }
+echo "\n";

@@ -1,0 +1,6 @@
+// rule: 7.3-6
+// error 6: narrowed
+fn maybe(): ?int { return 1; }
+?int a = 5;
+a = maybe();
+echo a + 1;

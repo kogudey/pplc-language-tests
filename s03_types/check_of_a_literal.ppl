@@ -1,0 +1,5 @@
+// rule: 3.12-35
+// error 5: email
+fn email_problem(string s): ?string { return null; }
+@rule.check(email_problem) type email = string;
+email a = "ada@x.de";

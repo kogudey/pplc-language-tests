@@ -1,0 +1,4 @@
+// rule: 9.2-2
+// error 4: final
+class a { final fn f() { } }
+class b extends a { fn f() { } }

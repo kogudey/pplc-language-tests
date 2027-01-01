@@ -1,0 +1,11 @@
+// rule: 9.3-1 9.3-2 9.3-3 9.3-4 9.3-7
+// out: p1 p2 c1 c2 c3 c4
+fn say(string s): int { echo s; return 1; }
+class a { int x = say("p1 "); construct(int n) { echo "p2 "; } }
+class b extends a {
+    int y = say("c1 ");
+    init { echo "c2 "; }
+    int z = say("c3 ");
+    construct() { parent.construct(1); echo "c4\n"; }
+}
+discard new b();

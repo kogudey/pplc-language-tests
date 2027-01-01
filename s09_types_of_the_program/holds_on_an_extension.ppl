@@ -1,0 +1,14 @@
+// rule: 9.6-23
+// error 12: is held
+// error 13: is held
+interface conn { fn exec(): int; }
+resource db implements conn { fn exec(): int { return 1; } destruct { } }
+resource part { destruct { } }
+extend conn {
+    @holds(this) fn begin(): !part { discard this.exec(); return new part(); }
+    @holds(this) fn stream<T>(T first): part { return new part(); }
+}
+db d = new db();
+{ part p = try d.begin(); echo d.exec(); }
+{ part p = d.stream("x"); echo d.exec(); }
+echo d.exec();

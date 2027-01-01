@@ -1,0 +1,3 @@
+// rule: 15.1-2
+// error 3: _names
+echo _names.all;

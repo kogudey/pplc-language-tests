@@ -1,0 +1,4 @@
+// rule: 9.2-2
+// error 4: f
+abstract class a { abstract fn f(); }
+class b extends a { }

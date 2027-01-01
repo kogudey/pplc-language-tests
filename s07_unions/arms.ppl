@@ -1,0 +1,10 @@
+// rule: 7.4-1 7.4-2 7.4-3 7.4-5
+// out: n=3 s=x other
+fn give(int k): int|string|bool { return if (k ==) { 0: 3; 1: "x"; default: true; }; }
+for (int i = 0; i < 3; i++) {
+    if (v = give(i) is) {
+        int: echo "n=", v, " ";
+        string: echo "s=", v, " ";
+        default: echo "other\n";
+    }
+}

@@ -1,0 +1,4 @@
+// rule: 10.1-2
+// error 4: constant
+fn t(): int { return 1; }
+fn f(int a = t()) { }

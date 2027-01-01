@@ -1,0 +1,9 @@
+// rule: 5.4-2
+// out: 193485963
+uint32 h = 5381u32;
+@wrapping {
+    foreach (b"abc" as b) {
+        h = h * 33u32 + uint32(b);
+    }
+}
+echo h, "\n";

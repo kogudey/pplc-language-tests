@@ -1,0 +1,10 @@
+// rule: 11.3-2
+// out: 1
+class box { int n = 1; }
+fn read(box b): int { return b.n; }
+fn start(): thread<int> {
+    box b = new box();
+    return spawn read(b);
+}
+thread<int> t = start();
+echo wait t, "\n";

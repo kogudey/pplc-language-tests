@@ -1,0 +1,16 @@
+// rule: 6.3-10
+// error 10: counts who uses it
+// error 11: only a `foreach` closes
+// error 12: a closure cannot give
+// error 14: only an interface without type parameters
+// error 16: goes over `c`
+import std.iter;
+resource cursor implements iter.iterator<int> { fn next(): int|iter.end { return iter.end(); } destruct { } }
+class table implements iter.iterable<int> { fn iterate(): iter.iterator<int> { return new cursor(); } }
+iter.iterator<int> i = new cursor();
+auto j = (new table()).iterate();
+auto f = fn(): iter.iterator<int> => new cursor();
+interface other<T> { fn a(): T; }
+resource bad implements other<int> { fn a(): int { return 1; } destruct { } }
+cursor c = new cursor();
+foreach (c as x) { close c; }

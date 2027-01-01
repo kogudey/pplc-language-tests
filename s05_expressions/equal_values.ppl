@@ -1,0 +1,8 @@
+// rule: 5.5-2 5.5-5
+// out: true false true true false true
+record point { int x; int y; }
+class thing { public int n = 1; }
+thing a = new thing();
+thing b = new thing();
+thing c = a;
+echo point(x: 1, y: 2) == point(x: 1, y: 2), " ", point(x: 1, y: 2) == point(x: 1, y: 3), " ", "ab" == "a" + "b", " ", 1.5d == 1.50d, " ", a == b, " ", a == c, "\n";

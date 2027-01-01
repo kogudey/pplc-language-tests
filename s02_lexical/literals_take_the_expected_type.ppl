@@ -1,0 +1,7 @@
+// rule: 2.4-1
+// out: 3.0 200 0.5 7
+float a = 3;
+uint8 b = 200;
+float32 c = 0.5;
+decimal d = 7;
+echo a, " ", b, " ", c, " ", d, "\n";

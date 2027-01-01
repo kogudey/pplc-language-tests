@@ -1,0 +1,7 @@
+// rule: 7.3-5
+// out: 3 0
+fn size(?string s): int {
+    if (s is null) { return 0; }
+    return s.length;
+}
+echo size("abc"), " ", size(null), "\n";

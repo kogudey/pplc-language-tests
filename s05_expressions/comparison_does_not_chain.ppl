@@ -1,0 +1,3 @@
+// rule: 5.1-2
+// error 3: chained
+echo 1 < 2 < 3;

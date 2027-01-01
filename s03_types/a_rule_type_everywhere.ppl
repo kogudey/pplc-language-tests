@@ -1,0 +1,8 @@
+// rule: 3.12-7
+// out: 5 6 7 8
+@rule.range(5, 9) type digit = int;
+const digit first = 5;
+record pair { digit a; }
+fn id(digit d): digit { return d; }
+map<digit, digit> m = [7 => 8];
+echo first, " ", pair(a: 6).a, " ", id(7), " ", m.get(7, 5), "\n";

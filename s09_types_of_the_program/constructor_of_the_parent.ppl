@@ -1,0 +1,27 @@
+// rule: 9.2-13
+// out: 3d5 8 z 3 part 9 true ~part
+class a { public int n; public string s; construct(int n, string s = "d") { this.n = n; this.s = s; } }
+class b extends a { public int m = 5; }
+class c extends b { init { this.m += this.n; } }
+class v { public int n; construct(int ...xs) { this.n = xs.length; } }
+class w extends v { }
+resource part { destruct { echo "~part"; } }
+abstract resource base {
+    protected part p; protected int k;
+    construct(move part p, int k): !void {
+        if (k == 0) { return error("zero"); }
+        this.p = move p;
+        this.k = k;
+    }
+    destruct { }
+}
+resource child extends base { fn get(): int { return this.k; } destruct { } }
+b x = new b(3);
+c y = new c(n: 3, s: "z");
+echo x.n, x.s, x.m, " ", y.m, " ", y.s, " ", (new w(1, 2, 3)).n, " part ";
+{
+    child r = try new child(new part(), 9);
+    !child q = r.get() == 9 ? error("") : new child(new part(), 0);
+    echo r.get(), " ", q is error, " ";
+}
+echo "\n";

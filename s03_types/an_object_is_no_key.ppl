@@ -1,0 +1,4 @@
+// rule: 3.7-9
+// error 4: key
+class user { int id = 1; }
+map<user, int> m = [];

@@ -1,0 +1,3 @@
+// rule: 5.13-9
+// out: -0.050 1.5 error error
+echo -0.050d, " ", try decimal.parse("+1.5"), " ", decimal.parse(" 1") is error ? "error" : "", " ", decimal.parse("1e2") is error ? "error" : "", "\n";

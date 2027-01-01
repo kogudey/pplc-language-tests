@@ -1,0 +1,6 @@
+// rule: 10.6-1
+// out: 3
+class model { int n = 3; }
+class user extends model { }
+fn create<T is model>(): T { return new T(); }
+echo create<user>().n, "\n";

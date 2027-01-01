@@ -1,0 +1,6 @@
+// rule: 3.12-38
+// out: TR
+fn problem(string s): ?string { return s.length == 2 ? null : "is no country"; }
+@rule.check(problem) type country = string;
+record place { country c = country("TR"); }
+echo place().c, "\n";

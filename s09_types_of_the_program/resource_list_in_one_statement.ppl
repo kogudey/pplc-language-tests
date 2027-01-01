@@ -1,0 +1,9 @@
+// rule: 9.8-3
+// error 7: an item of `all` is lent to this statement
+// error 8: is an item of `all`
+// error 9: goes over `all`
+resource db { fn n(bool b): int { return 1; } destruct { } }
+resource_list<db> all = new resource_list<db>();
+echo (try all[0]).n(all.remove(0));
+if (d = all[0] is) { db: { all.clear(); } default: { } }
+foreach (all as d) { close all; }

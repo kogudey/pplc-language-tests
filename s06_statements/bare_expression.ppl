@@ -1,0 +1,4 @@
+// rule: 6.9-1
+// error 4: statement
+int a = 1;
+a + 1;

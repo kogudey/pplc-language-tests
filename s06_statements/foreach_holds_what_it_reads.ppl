@@ -1,0 +1,7 @@
+// rule: 6.3-11 9.6-15
+// error 7: the `foreach` on line
+import std.iter;
+resource cursor implements iter.iterator<int> { fn next(): int|iter.end { return iter.end(); } destruct { } }
+resource db { fn exec(): int { return 1; } @holds(this, exec) fn query(): cursor { return new cursor(); } destruct { } }
+db d = new db();
+foreach (d.query() as x) { discard d.exec(); }

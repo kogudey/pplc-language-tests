@@ -1,0 +1,11 @@
+// rule: 10.8-1 10.8-2 10.8-6 10.8-9
+// out: hello-world 2 on! 7 cat
+extend string { fn slug(): string { return this.lower().replace(" ", "-"); } }
+extend<T> array<T> { fn second(T other): T { return this.get(1) ?? other; } }
+enum state { on; off; }
+extend state { fn loud(): string { return this == state.on ? "on!" : "off"; } }
+extend int { fn plus(int n): int { return this + n; } }
+class animal { }
+class cat extends animal { }
+extend animal { fn kind(): string { return "cat"; } }
+echo "Hello World".slug(), " ", [1, 2].second(0), " ", state.on.loud(), " ", 3.plus(4), " ", new cat().kind(), "\n";

@@ -1,0 +1,7 @@
+// rule: 9.8-3
+// error 6: all
+resource db { destruct { } }
+resource_list<db> all = new resource_list<db>();
+foreach (all as d) {
+    all.clear();
+}

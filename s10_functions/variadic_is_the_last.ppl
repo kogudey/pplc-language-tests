@@ -1,0 +1,3 @@
+// rule: 10.1-4 10.1-7
+// error 3: last
+fn f(int ...values, int a) { }

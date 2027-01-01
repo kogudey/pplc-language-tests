@@ -1,0 +1,6 @@
+// rule: 14.6-3
+// error 5: left of
+string s = <:txt
+    a
+  b
+    :>;

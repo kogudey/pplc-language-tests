@@ -1,0 +1,6 @@
+// rule: 9.1-11
+// error 5: construct
+record a {
+    int n;
+    construct() { }
+}

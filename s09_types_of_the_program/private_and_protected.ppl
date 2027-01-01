@@ -1,0 +1,10 @@
+// rule: 9.2-2
+// error 9: private
+// error 10: protected
+class a {
+    private int x = 1;
+    protected int y = 2;
+}
+a o = new a();
+echo o.x;
+echo o.y;

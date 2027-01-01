@@ -1,0 +1,19 @@
+// rule: 10.4-4
+// error 9: cannot close it
+// error 10: cannot be moved
+// error 12: only when it is one resource
+// error 15: cannot capture the channel
+// error 18: stays in the thread
+resource res { destruct { } }
+res r = new res();
+auto a = fn() { close r; } using (r);
+auto b = fn() { res s = move r; } using (r);
+fn g(?res m): fn(): bool {
+    return fn(): bool => m is null;
+}
+channel<int> ch = channel<int>(capacity: 1);
+auto d = fn() => ch.close();
+fn work(fn(): bool f) { discard f(); }
+auto e = fn(): bool => r is res;
+thread<void> t = spawn work(e);
+wait t;

@@ -1,0 +1,6 @@
+// rule: 6-1 5.6-1
+// error 5: bool
+// error 6: bool
+string s = "a";
+while (s) { }
+for (int i = 1; i; i++) { }

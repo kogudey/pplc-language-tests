@@ -1,0 +1,10 @@
+// rule: 7.2-3
+// out: 1
+class box {
+    readonly ?string name;
+    construct() {
+        this.name = "a";
+        echo this.name.length, "\n";
+    }
+}
+discard new box();

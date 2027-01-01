@@ -1,0 +1,8 @@
+// rule: 3.1-9
+// out: {"n":100000000000000000000} true
+import std.json;
+record r { int128 n; }
+int128 n = 1i128;
+for (int i = 0; i < 20; i++) { n *= 10; }
+string s = try json.encode(r(n: n));
+echo s, " ", (try json.decode(s, r)).n == n, "\n";

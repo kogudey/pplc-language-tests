@@ -1,0 +1,3 @@
+// rule: 5.17-2
+// error 3: needs to know what it holds
+auto a = matrix(1, 1);

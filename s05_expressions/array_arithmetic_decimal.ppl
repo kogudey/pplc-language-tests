@@ -1,0 +1,4 @@
+// rule: 5.15-1 5.13-1
+// out: 0.60
+array<decimal> a = [0.1, 0.2];
+echo (a * 2.0d).sum(), "\n";

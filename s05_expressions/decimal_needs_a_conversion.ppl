@@ -1,0 +1,5 @@
+// rule: 5.13-8
+// error 5: `*`
+decimal a = 1.5;
+int n = 2;
+echo a * n;

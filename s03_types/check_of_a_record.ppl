@@ -1,0 +1,10 @@
+// rule: 3.12-41 3.12-42 3.12-43
+// out: 1 error 9
+record span { int start; int end; }
+fn in_order(span s): bool { return s.start <= s.end; }
+@rule.check(in_order) type period = span;
+period p = period(span(start: 1, end: 2));
+echo p.start, " ", period.checked(span(start: 3, end: 2)) is error ? "error" : "", " ";
+span s = p;
+s.end = 9;
+echo s.end, "\n";

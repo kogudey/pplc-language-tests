@@ -1,0 +1,4 @@
+// rule: 11.5-3
+// error 4: lockresult
+shared int n = 0;
+lock nowait n { n = 1; }

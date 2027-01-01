@@ -1,0 +1,5 @@
+// rule: 3.1-5
+// panic 4: shift
+int by = 100;
+int128 n = 1 << by;
+echo n;

@@ -1,0 +1,4 @@
+// rule: 10.4-3
+// error 4: n
+int n = 5;
+auto f = fn() { n = 6; } using (n);

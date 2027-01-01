@@ -1,0 +1,9 @@
+// rule: 3.4-3
+// out: error 4
+error record not_found { int id; }
+fn look(): !int { return not_found(message: "none", id: 4); }
+!int r = look();
+echo r is error ? "error" : "", " ";
+if (r is not_found) {
+    echo r.id, "\n";
+}

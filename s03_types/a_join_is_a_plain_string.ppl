@@ -1,0 +1,5 @@
+// rule: 3.12-26
+// error 5: word
+@rule.length(1, 5) type word = string;
+word a = "a";
+word b = a + a;

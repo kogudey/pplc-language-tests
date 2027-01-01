@@ -1,0 +1,8 @@
+// rule: 7.2-17
+// error 6: index_error
+class box { array<string> items = ["a"]; int i = 0; }
+fn f(box b) {
+    if (b.items[b.i] is string) {
+        echo b.items[b.i].length;
+    }
+}

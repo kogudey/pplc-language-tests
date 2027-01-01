@@ -1,0 +1,14 @@
+// rule: 11.8-7
+// out: true true
+channel<int> a = channel<int>(capacity: 200);
+channel<int> b = channel<int>(capacity: 200);
+foreach (range(1, 200) as i) { a.send(1); b.send(1); }
+int from_a = 0;
+int from_b = 0;
+foreach (range(1, 100) as i) {
+    select {
+        ?int n = a.receive(): from_a++;
+        ?int n = b.receive(): from_b++;
+    }
+}
+echo from_a > 0, " ", from_b > 0, "\n";

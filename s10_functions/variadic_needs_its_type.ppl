@@ -1,0 +1,3 @@
+// rule: 10.1-6
+// error 3: expected
+fn f(...values) { }

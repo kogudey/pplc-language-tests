@@ -1,0 +1,10 @@
+// rule: 9.1-11 9.1-12
+// out: 2 9 3
+record span {
+    int lo;
+    int hi;
+    static fn of(int a, int b): span { return a < b ? span(lo: a, hi: b) : span(lo: b, hi: a); }
+    fn moved(int by): span { return this with { lo: this.lo + by }; }
+}
+span s = span.of(9, 2);
+echo s.lo, " ", s.hi, " ", s.moved(1).lo, "\n";

@@ -1,0 +1,4 @@
+// rule: 10.8-3
+// error 4: private
+class a { private int n = 1; }
+extend a { fn get(): int { return this.n; } }

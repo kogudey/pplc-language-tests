@@ -1,0 +1,6 @@
+// rule: 8.3-14
+// error 5: nothing to convert
+error record db_error {}
+fn one(): int { return 1; }
+fn load(): int|db_error { return try one() as db_error(message: "x"); }
+echo 1;

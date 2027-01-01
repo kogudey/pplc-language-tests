@@ -1,0 +1,6 @@
+// rule: 9.1-5
+// error 5: index_error
+record inbox { string[3] messages; }
+fn f(inbox a, int i): string {
+    return a.messages[i];
+}

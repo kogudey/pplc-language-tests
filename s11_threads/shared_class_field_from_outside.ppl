@@ -1,0 +1,5 @@
+// rule: 11.11-3
+// error 5: n
+shared class stats { public int n = 1; }
+shared stats s = new stats();
+echo s.n;

@@ -1,0 +1,4 @@
+// rule: 9.5-1
+// error 4: describe
+interface printable { fn describe(): string; }
+class a implements printable { }

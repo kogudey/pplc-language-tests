@@ -1,0 +1,4 @@
+// rule: 15.1-4
+// out: 3
+import _parts._even;
+echo _even.count(3), "\n";

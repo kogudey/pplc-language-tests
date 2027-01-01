@@ -1,0 +1,11 @@
+// rule: 2.2-7 2.2-9
+// out: 5
+extern c {
+    fn toupper(cint c): cint;
+    fn abs(cint n): cint;
+}
+fn to_upper(int32 c): int32 {
+    return toupper(c);
+}
+echo abs(-5i32), "\n";
+discard to_upper(97i32);

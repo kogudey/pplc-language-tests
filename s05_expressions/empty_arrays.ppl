@@ -1,0 +1,6 @@
+// rule: 5.15-10
+// out: 0 1
+// panic 6: empty
+array<int> a = [];
+echo a.sum(), " ", a.product(), "\n";
+echo a.min();

@@ -1,0 +1,15 @@
+// rule: 3.12-22
+// error 10: percent
+// error 11: percent
+// error 12: percent
+// error 13: percent
+// error 15: percent
+@rule.range(0, 100) type percent = int32;
+record pair { percent a; int32 b; }
+extern c {
+    fn one(cint n): percent;
+    fn two(out percent p);
+    fn three(mutates pair p);
+    fn five(fn(percent): percent f);
+}
+export c fn seven(percent p): percent { return p; }

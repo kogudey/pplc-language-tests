@@ -1,0 +1,14 @@
+// rule: 6.6-1 6.6-3 6.6-4
+// out: weekend 2
+string day = "sun";
+string kind = if (day ==) {
+    "sat", "sun": "weekend";
+    default: "work";
+};
+int n = 15;
+int size = if {
+    n < 10: 1;
+    n < 100: 2;
+    default: 3;
+};
+echo kind, " ", size, "\n";

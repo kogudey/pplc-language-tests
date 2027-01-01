@@ -1,0 +1,7 @@
+// rule: 10.4-3
+// out: 2
+class box { int n = 1; }
+box b = new box();
+auto up = fn() { b.n += 1; } using (b);
+up();
+echo b.n, "\n";

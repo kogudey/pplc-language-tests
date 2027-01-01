@@ -1,0 +1,11 @@
+// rule: 7.2-12
+// error 7: name
+class box { public ?string name = "a"; }
+fn f(box b) {
+    if (b.name is string) {
+        foreach (range(1, 2) as i) {
+            echo b.name.length;
+            b.name = null;
+        }
+    }
+}

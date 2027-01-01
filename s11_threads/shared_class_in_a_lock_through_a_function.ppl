@@ -1,0 +1,9 @@
+// rule: 11.11-8
+// out: 1
+// panic 4: lock
+shared class a { private int n = 0; fn up() { this.n++; } fn run(fn(): void f) { f(); } fn now(): int { return this.n; } }
+shared a x = new a();
+shared a y = new a();
+x.run(fn() => x.up());
+echo x.now(), "\n";
+x.run(fn() => y.up());

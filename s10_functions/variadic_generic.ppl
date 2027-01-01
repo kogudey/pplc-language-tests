@@ -1,0 +1,8 @@
+// rule: 10.1-8
+// out: 7 b
+fn largest<T is comparable>(T first, T ...rest): T {
+    T best = first;
+    foreach (rest as x) { if (x > best) { best = x; } }
+    return best;
+}
+echo largest(3, 7, 5), " ", largest("b"), "\n";

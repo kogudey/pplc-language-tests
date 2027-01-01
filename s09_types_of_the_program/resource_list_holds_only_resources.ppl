@@ -1,0 +1,6 @@
+// rule: 9.8-1
+// error 5: not `int`
+// error 6: abstract
+abstract resource base { destruct { } }
+fn f(resource_list<int> l) { }
+fn g(resource_list<base> l) { }

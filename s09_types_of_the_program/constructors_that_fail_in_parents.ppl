@@ -1,0 +1,28 @@
+// rule: 9.6-2 9.6-3
+// out: [q](end base)[p]error child
+// out: [p]error parent
+// out: 7 (end child)[q](end base)[p]
+resource part { string n; construct(string n) { this.n = n; } destruct { echo "[", this.n, "]"; } }
+abstract resource base {
+    protected part p = new part("p");
+    construct(string name): !void { if (name == "") { return error("parent"); } }
+    destruct { echo "(end base)"; }
+}
+resource child extends base {
+    protected part q = new part("q");
+    int n;
+    construct(string name, int n): !void {
+        parent.construct(name);
+        if (n == 0) { return error("child"); }
+        this.n = n;
+    }
+    destruct { echo "(end child)"; }
+}
+fn run(string name, int n) {
+    !child c = new child(name, n);
+    if (c is error) { echo "error ", c.message, "\n"; return; }
+    echo c.n, " ";
+}
+run("a", 0);
+run("", 1);
+run("a", 7);

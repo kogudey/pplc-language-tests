@@ -1,0 +1,17 @@
+// rule: 9.1-15
+// out: 1 one 2 one1 false true a 1
+record pair<A, B> {
+    A first; B second;
+    fn swap(): pair<B, A> { return pair<B, A>(first: this.second, second: this.first); }
+}
+pair<int, string> p = pair(first: 1, second: "one");
+auto q = p with { first: 2 };
+auto s = p.swap();
+echo p.first, " ", p.second, " ", q.first, " ", s.first, s.second, " ";
+echo p == q, " ", p == pair(first: 1, second: "one"), " ";
+map<pair<int, int>, string> m = [];
+m[pair(first: 1, second: 2)] = "a";
+set<pair<int, int>> all = set();
+all.add(pair(first: 1, second: 2));
+all.add(pair(first: 1, second: 2));
+echo m.get(pair(first: 1, second: 2), "none"), " ", all.length, "\n";

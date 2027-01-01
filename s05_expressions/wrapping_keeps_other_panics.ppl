@@ -1,0 +1,6 @@
+// rule: 5.4-4
+// panic 5: division by zero
+int zero = 0;
+int a = 1;
+@wrapping a = a / zero;
+echo a;

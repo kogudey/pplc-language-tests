@@ -1,0 +1,13 @@
+// rule: 9.6-25 9.6-27 9.6-29 9.6-30
+// out: 4 true closed
+@rule.resource_only type descriptor = int;
+resource file {
+    private descriptor fd;
+    construct(int n) { this.fd = descriptor(n); }
+    private fn same(descriptor other): bool { return this.fd == other; }
+    fn number(): int { return int(this.fd); }
+    fn itself(): bool { return this.same(this.fd); }
+    destruct { echo "closed\n"; }
+}
+file f = new file(4);
+echo f.number(), " ", f.itself(), " ";

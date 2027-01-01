@@ -1,0 +1,8 @@
+// rule: 2.3-5 2.3-6 2.3-7 2.3-8
+// out: 15
+int read = 1;
+int timeout = 2;
+int nowait = 3;
+int set_it = 4;
+int wrap = 5;
+echo read + timeout + nowait + set_it + wrap, "\n";

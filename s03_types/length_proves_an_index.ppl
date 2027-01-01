@@ -1,0 +1,7 @@
+// rule: 3.12-31 3.12-28
+// out: 4 9
+@rule.length(1, 3) type few = array<int>;
+array<int> a = [4, 9];
+few f = few(a);
+int first = f[0];
+echo first, " ", f.max(), "\n";

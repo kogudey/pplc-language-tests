@@ -1,0 +1,12 @@
+// rule: 14.6-3
+// out: [a]
+// out: [  b]
+// out: 0
+string s = <:txt
+    a
+      b
+    :>;
+foreach (s.split("\n") as l) { echo "[", l, "]\n"; }
+string none = <:txt
+    :>;
+echo none.length, "\n";

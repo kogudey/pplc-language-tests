@@ -1,0 +1,7 @@
+// rule: 2.4-1
+// out: 123 7 5 1.5
+int8 a = 123i8;
+uint16 b = 7u16;
+int64 c = 5i64;
+float32 d = 1.5f32;
+echo a, " ", b, " ", c, " ", d, "\n";

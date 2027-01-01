@@ -1,0 +1,6 @@
+// rule: 10.5-7
+// out: 2
+interface logger(string ...parts): int;
+fn count(string ...all): int { return all.length; }
+logger l = count;
+echo l("a", "b"), "\n";

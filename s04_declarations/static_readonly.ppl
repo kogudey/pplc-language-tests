@@ -1,0 +1,4 @@
+// rule: 4.5-3
+// error 4: readonly
+class user { static readonly int base = 1; }
+user.base = 2;

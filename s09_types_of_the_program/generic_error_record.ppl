@@ -1,0 +1,16 @@
+// rule: 9.1-15
+// out: 6 one, s two, 3
+error record failed<T> { T what; }
+fn f(int n): int|failed<int>|failed<string> {
+    if (n == 1) { return failed(message: "one", what: 5); }
+    if (n == 2) { return failed(message: "two", what: "s"); }
+    return n;
+}
+foreach ([1, 2, 3] as i) {
+    auto r = f(i);
+    if (r is) {
+        int: { echo r; }
+        failed<int>: { echo r.what + 1, " ", r.message, ", "; }
+        failed<string>: { echo r.what, " ", r.message, ", "; }
+    }
+}

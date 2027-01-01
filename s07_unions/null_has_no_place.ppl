@@ -1,0 +1,4 @@
+// rule: 7.6-3 7.6-4 9.2-12
+// error 4: null
+class user {}
+user u = null;

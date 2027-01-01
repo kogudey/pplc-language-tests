@@ -1,0 +1,5 @@
+// rule: 9.4-1
+// error 5: cat
+class animal { construct(int age) { } }
+class cat extends animal { construct(string name) { parent.construct(1); } }
+fn create(type<animal> cls): animal { return new cls(1); }

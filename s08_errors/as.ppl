@@ -1,0 +1,9 @@
+// rule: 8.3-10 8.3-11 8.3-13
+// out: cache failed cache true
+error record db_error { string sql; }
+fn read_cache(): !string { return error("no file"); }
+fn load(): string|db_error { return try read_cache() as db_error(sql: "cache", message: "cache failed"); }
+if (r = load() is) {
+    string: echo r, "\n";
+    db_error: echo r.message, " ", r.sql, " ", r.cause.contains("no file"), "\n";
+}

@@ -1,0 +1,5 @@
+// rule: 9.1-15
+// error 5: cell<?int>
+record cell<A> { A first; }
+fn f(cell<?int> x) { discard x; }
+f(cell<int>(first: 1));

@@ -1,0 +1,9 @@
+// rule: 14.5-2
+// out: mine
+import std.html;
+class part extends html.custom_element {
+    string name = "a";
+    use <:html <p>{name}</p> :>;
+    fn mine(): string { return "mine"; }
+}
+echo new part().mine(), "\n";

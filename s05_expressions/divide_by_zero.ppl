@@ -1,0 +1,4 @@
+// rule: 5.3-2 8.5-3
+// panic 4: division by zero
+int zero = 0;
+echo 1 / zero;

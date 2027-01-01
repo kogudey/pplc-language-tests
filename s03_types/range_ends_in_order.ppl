@@ -1,0 +1,3 @@
+// rule: 3.12-8
+// error 3: rule
+@rule.range(9, 1) type a = int;

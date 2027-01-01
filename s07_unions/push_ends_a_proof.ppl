@@ -1,0 +1,7 @@
+// rule: 7.8-11
+// error 6: index_error
+array<int> a = [1, 2];
+if (a[1] is int) {
+    discard a.pop();
+    int x = a[1];
+}

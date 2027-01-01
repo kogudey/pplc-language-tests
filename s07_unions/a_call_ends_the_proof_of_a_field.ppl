@@ -1,0 +1,12 @@
+// rule: 7.8-12
+// error 9: drop
+class box {
+    array<int> items = [1, 2];
+    fn drop() { this.items.clear(); }
+    fn show(int i) {
+        if (i >= 0 && i < this.items.length) {
+            this.drop();
+            int n = this.items[i];
+        }
+    }
+}

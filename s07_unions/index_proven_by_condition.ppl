@@ -1,0 +1,7 @@
+// rule: 7.8-8 7.8-15
+// out: 2 -1 -1
+fn at(array<int> a, int i): int {
+    if (i < 0 || i >= a.length) { return -1; }
+    return a[i];
+}
+echo at([1, 2], 1), " ", at([1, 2], 2), " ", at([1, 2], -1), "\n";

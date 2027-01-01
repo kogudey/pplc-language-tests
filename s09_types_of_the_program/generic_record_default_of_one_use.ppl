@@ -1,0 +1,5 @@
+// rule: 9.1-15 9.1-10
+// error 3: expected `string`
+record box<T> { T v = 0; }
+echo box<int>().v;
+echo box<string>().v;

@@ -1,0 +1,11 @@
+// rule: 15.1-1 15.1-2 15.2-1 15.3-8
+// out: 1 2 3 4 4
+import _parts._counter;
+import _parts._counter as other;
+import _parts._counter.{bump, start as first};
+import _parts._names.{all};
+echo _counter.start, " ";
+bump();
+echo other.requests + 1, " ", all.length, " ";
+_counter.requests = 4;
+echo other.requests, " ", first + 3, "\n";

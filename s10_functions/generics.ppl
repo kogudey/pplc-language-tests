@@ -1,0 +1,15 @@
+// rule: 10.6-1 10.6-3 10.6-4
+// out: 2 z 5 null
+interface named { fn name(): string; }
+class a implements named { fn name(): string { return "z"; } }
+fn first<T>(array<T> items): ?T { return items.get(0); }
+fn name_of<T is named>(T x): string { return x.name(); }
+class cache<K, V> {
+    private map<K, V> data = [];
+    fn put(K k, V v) { this.data[k] = v; }
+    fn get(K k, V other): V { return this.data.get(k, other); }
+}
+cache<string, int> c = new cache<string, int>();
+c.put("x", 5);
+array<string> none = [];
+echo first([2, 3]) ?? 0, " ", name_of(new a()), " ", c.get("x", 0), " ", first(none) is null ? "null" : "", "\n";

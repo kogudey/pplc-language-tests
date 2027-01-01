@@ -1,0 +1,6 @@
+// rule: 10.8-2 10.8-9
+// out: 3
+interface source<T> { fn get(): T; }
+class three implements source<int> { fn get(): int { return 3; } }
+extend<T> source<T> { fn or(T other): T { return this.get(); } }
+echo new three().or(5), "\n";

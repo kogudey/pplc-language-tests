@@ -1,0 +1,7 @@
+// rule: 3.9-1 3.9-3 9.4-1 5.10-1
+// out: cat dog
+abstract class animal { abstract fn name(): string; }
+class cat extends animal { fn name(): string { return "cat"; } }
+class dog extends animal { fn name(): string { return "dog"; } }
+fn create(type<animal> cls): animal { return new cls(); }
+echo create(cat).name(), " ", create(dog).name(), "\n";

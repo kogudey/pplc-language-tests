@@ -1,0 +1,4 @@
+// rule: 3.11-5
+// error 4: int
+class id { int n = 1; }
+echo int(new id());

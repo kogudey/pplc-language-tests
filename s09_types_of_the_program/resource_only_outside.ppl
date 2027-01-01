@@ -1,0 +1,8 @@
+// rule: 9.6-28 9.7-1
+// error 6: descriptor
+// error 7: descriptor
+// error 8: resource_only
+@rule.resource_only type descriptor = int;
+class a { descriptor fd = descriptor(1); }
+record b { descriptor fd; }
+fn f(descriptor d) { }

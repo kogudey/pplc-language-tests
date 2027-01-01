@@ -1,0 +1,14 @@
+// rule: 11.4-2
+// out: 2 closed
+resource log {
+    int n = 0;
+    fn write() { this.n += 1; }
+    destruct { echo "closed\n"; }
+}
+{
+    shared log l = new log();
+    thread<void> a = spawn { lock l { l.write(); } } using (l);
+    thread<void> b = spawn { lock l { l.write(); } } using (l);
+    wait a, b;
+    lock l { echo l.n, " "; }
+}

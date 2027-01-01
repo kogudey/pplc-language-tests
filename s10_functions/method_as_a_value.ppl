@@ -1,0 +1,7 @@
+// rule: 10.5-3
+// out: ada
+interface teller(): string;
+class user { string name = "ada"; fn describe(): string { return this.name; } }
+user u = new user();
+teller t = u.describe;
+echo t(), "\n";

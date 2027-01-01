@@ -1,0 +1,8 @@
+// rule: 3.7-9
+// out: 1 2 3
+record point { int x; int y; }
+enum side { left; right; }
+map<point, int> a = [point(x: 1, y: 2) => 1];
+map<side, int> b = [side.left => 2];
+map<string, int> c = ["c" => 3];
+echo a.get(point(x: 1, y: 2), 0), " ", b.get(side.left, 0), " ", c.get("c", 0), "\n";

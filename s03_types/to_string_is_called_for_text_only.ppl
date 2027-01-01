@@ -1,0 +1,7 @@
+// rule: 3.2-11 3.2-12
+// error 7: string
+record point {
+    int x;
+    fn to_string(): string { return "p"; }
+}
+string s = point(x: 1);

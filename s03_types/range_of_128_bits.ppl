@@ -1,0 +1,7 @@
+// rule: 3.12-9
+// out: 100000000000000000000
+// panic 7: big
+@rule.range(0, 100000000000000000000) type big = int128;
+int128 n = 100000000000000000000;
+echo big(n), "\n";
+echo big(n + 1);

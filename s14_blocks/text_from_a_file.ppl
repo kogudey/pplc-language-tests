@@ -1,0 +1,4 @@
+// rule: 14.1-6 14.1-7 14.1-8 14.1-9 14.6-4
+// out: 6 hello
+string s = <:txt:src _data/hello.txt :>;
+echo s.length, " ", s;

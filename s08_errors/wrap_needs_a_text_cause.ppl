@@ -1,0 +1,6 @@
+// rule: 8.3-8 8.4-3
+// error 6: db_error
+error record slow { int ms; }
+error record db_error { slow cause; }
+fn low(): int|db_error { return 1; }
+fn f(): !int { return try low() wrap "x"; }

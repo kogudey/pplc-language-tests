@@ -1,0 +1,4 @@
+// rule: 13.2-4
+// error 3: b
+class one { static int a = two.b; }
+class two { static int b = one.a; }

@@ -1,0 +1,25 @@
+// rule: 9.1-15 10.6-3 10.8-9
+// out: 1a 2b, 4x, 1 5, 3
+record pair<A, B> { A a; B b; }
+fn zip<A, B>(array<A> x, array<B> y): array<pair<A, B>> {
+    array<pair<A, B>> out = [];
+    foreach (x as i => a) {
+        auto b = y.get(i);
+        if (b is null) { break; }
+        out.push(pair(a: a, b: b));
+    }
+    return out;
+}
+array<string> shown = [];
+foreach (zip([1, 2, 3], ["a", "b"]) as p) { shown.push("{p.a}{p.b}"); }
+echo shown.join(" "), ", ";
+record top<T is comparable> {
+    T a; T b;
+    fn max(): T { return this.a > this.b ? this.a : this.b; }
+}
+echo top(a: 1, b: 4).max(), top(a: "x", b: "c").max(), ", ";
+extend<A, B> pair<A, B> { fn left(): A { return this.a; } }
+extend pair<int, int> { fn sum(): int { return this.a + this.b; } }
+echo pair(a: 1, b: "s").left(), " ", pair(a: 1, b: 4).sum(), ", ";
+auto f = fn(pair<int, int> z): int => z.a * z.b;
+echo f(pair(a: 3, b: 1)), "\n";

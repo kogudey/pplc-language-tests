@@ -1,0 +1,7 @@
+// rule: 9.2-13 9.3-7
+// error 6: must start with `parent.construct
+// error 7: needs the argument `n`
+class a { construct(int n) { } }
+class b extends a { }
+class c extends a { construct() { } }
+b x = new b();

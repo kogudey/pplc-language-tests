@@ -1,0 +1,3 @@
+// rule: 14.1-11
+// error 3: file
+string s = <:txt:src _data/hello.txt and more :>;

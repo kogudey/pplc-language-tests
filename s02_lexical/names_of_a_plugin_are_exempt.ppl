@@ -1,0 +1,8 @@
+// rule: 2.2-8
+// out: 1
+import std.html;
+class part extends html.custom_element {
+    use <:html <b id="userName">x</b> :>;
+}
+echo 1, "\n";
+discard new part();

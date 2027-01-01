@@ -1,0 +1,4 @@
+// rule: 9.2-10
+// error 4: null
+class a { }
+a x = null;

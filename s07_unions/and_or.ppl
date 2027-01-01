@@ -1,0 +1,7 @@
+// rule: 7.3-4
+// out: long short
+fn size(?string s): string {
+    if (s is null || s.length < 3) { return "short"; }
+    return "long";
+}
+echo size("abcd"), " ", size(null), "\n";

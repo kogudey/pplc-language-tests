@@ -1,0 +1,4 @@
+// rule: 8.2-1
+// error 4: cannot be ignored
+fn save(): !void { return error("disk full"); }
+save();

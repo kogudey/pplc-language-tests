@@ -1,0 +1,6 @@
+// rule: 10.6-1
+// error 6: named
+interface named { fn name(): string; }
+class a { }
+fn name_of<T is named>(T x): string { return x.name(); }
+echo name_of(new a());

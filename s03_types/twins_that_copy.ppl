@@ -1,0 +1,13 @@
+// rule: 3.7-7
+// out: 312 123 213 123
+array<int> a = [3, 1, 2];
+fn text(array<int> a): string {
+    string out = "";
+    foreach (a as x) { out += x; }
+    return out;
+}
+array<int> s = a.sorted();
+array<int> r = a.reversed();
+echo text(a), " ", text(s), " ", text(r), " ";
+a.sort();
+echo text(a), "\n";

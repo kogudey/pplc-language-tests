@@ -1,0 +1,4 @@
+// rule: 3.2-8
+// out: 3
+bytes b = b"{a}";
+echo b.length, "\n";

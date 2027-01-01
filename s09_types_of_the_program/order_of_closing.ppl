@@ -1,0 +1,15 @@
+// rule: 9.6-8 9.6-9 6.1-1
+// out: c own c2 c1 b a 
+resource part { string name; construct(string n) { this.name = n; } destruct { echo this.name, " "; } }
+resource whole {
+    part one = new part("c1");
+    part two = new part("c2");
+    destruct { echo "own "; }
+}
+{
+    part a = new part("a");
+    part b = new part("b");
+    whole w = new whole();
+    echo "c ";
+}
+echo "\n";

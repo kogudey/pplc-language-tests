@@ -1,0 +1,6 @@
+// rule: 3.12-8
+// out: 24
+const int hours = 24;
+@rule.range(0, hours * 2) type clock = int;
+clock c = 24;
+echo c, "\n";

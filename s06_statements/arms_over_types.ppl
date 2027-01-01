@@ -1,0 +1,5 @@
+// rule: 6.7-1 7.4-4
+// out: text none
+fn f(int n): ?string { return n == 1 ? "x" : null; }
+if (f(1) is) { string: echo "text "; null: echo "?"; }
+echo if (f(2) is) { string: "?"; null: "none"; }, "\n";

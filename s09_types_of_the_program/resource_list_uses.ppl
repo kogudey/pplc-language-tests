@@ -1,0 +1,27 @@
+// rule: 9.8-1 9.8-2 9.8-5 7.8-1
+// out: 3 abc 0a 1b none c 2
+// out: ~a ~x falsetrue ~c ~b 0
+resource db {
+    string name; int uses = 0;
+    construct(string n) { this.name = n; }
+    fn hit(): int { this.uses += 1; return this.uses; }
+    destruct { echo "~", this.name, " "; }
+}
+fn count(resource_list<db> l): int { return l.length; }
+resource_list<db> all = new resource_list<db>();
+foreach (["a", "b", "c"] as n) { all.add(new db(n)); }
+echo count(all), " ";
+foreach (range(0, all.length - 1) as i) { echo all[i].name; }
+echo " ";
+foreach (all as i => d) {
+    if (i == 2) { break; }
+    echo i, d.name, " ";
+}
+if (d = all[7] is) { db: { echo d.name; } index_error: { echo "none "; } }
+if (d = all[2] is) { db: { discard d.hit(); echo d.name, " ", d.hit(), "\n"; } default: { } }
+{ db a = try all.take(0); }
+all.add(new db("x"));
+discard all.remove(2);
+echo all.remove(9), all[5] is error, " ";
+all.clear();
+echo all.length, "\n";

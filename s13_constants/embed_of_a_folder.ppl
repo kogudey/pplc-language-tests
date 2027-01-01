@@ -1,0 +1,4 @@
+// rule: 13.1-8
+// error 3: folder
+@embed("_data")
+const string text;

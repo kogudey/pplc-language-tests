@@ -1,0 +1,3 @@
+// rule: 9.1-4
+// error 3: 2
+record a { int[3] n = [1, 2]; }

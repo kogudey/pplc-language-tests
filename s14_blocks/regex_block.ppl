@@ -1,0 +1,4 @@
+// rule: 14.2-1 14.4-2
+// out: true false
+auto r = <:regex ^a+$:>;
+echo r.matches("aaa"), " ", r.matches("ab"), "\n";

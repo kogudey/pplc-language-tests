@@ -1,0 +1,6 @@
+// rule: 9.6-22 9.6-18
+// error 6: holds
+resource result { destruct { } }
+resource db { @holds(this) fn query(): result { return new result(); } destruct { } }
+@holds(d) fn good(db d): result { return d.query(); }
+fn bad(db d): result { return d.query(); }

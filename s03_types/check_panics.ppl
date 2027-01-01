@@ -1,0 +1,7 @@
+// rule: 3.12-35
+// panic 7: is no address
+fn email_problem(string s): ?string {
+    return s.contains("@") ? null : "is no address";
+}
+@rule.check(email_problem) type email = string;
+echo email("ada");

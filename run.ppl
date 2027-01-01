@@ -1,0 +1,313 @@
+// Runs the tests of the language: `pplc run run.ppl [options] [words]`.
+//
+//   --pplc <file>     the compiler to test, `pplc` without it
+//   --jobs <n>        how many at once, 12 without it
+//   --rules <file>    language.md, to say which rules have no test
+//   --with <option>   an option of pplc for every run, as --with --release; may stand several times
+//   --todo            shows the tests of what is not built yet, too
+//   words             only the tests whose path has one of them
+//
+// A test is one file. Its first lines say what has to happen:
+//
+//   // rule: 5.4-2 5.4-3        the rules it is for, by their numbers in language.md
+//   // out: text                a line that it writes; one for each line, in their order
+//   // error 7: text            it does not compile: a message at line 7 has the text
+//   // error x.ppl 7: text      the same at line 7 of another file
+//   // warning 7: text          it compiles, with such a warning
+//   // panic 7: text            it stops with a panic at line 7
+//   // exit: 1                  the exit code, when it is not 0
+//   // stderr: text             what it writes there has the text
+//   // todo: what              not built yet: the test has to fail, until it is
+import std.fs;
+import std.process;
+import std.time;
+
+record want {
+    string file;
+    array<string> rules = [];
+    array<string> out = [];
+    array<string> says = [];
+    array<string> lines = [];
+    array<string> stderr = [];
+    string kind = "run";
+    int code = 0;
+    string todo = "";
+    string bad = "";
+}
+
+record answer {
+    string file;
+    bool ok;
+    string why = "";
+}
+
+fn number(string s, int other): int {
+    return if (n = int.parse(s) is) {
+        int: n;
+        error: other;
+    };
+}
+
+fn find_tests(string dir): !array<string> {
+    array<string> out = [];
+    array<string> names = try fs.list(dir);
+    names.sort();
+    foreach (names as n) {
+        string path = dir + "/" + n;
+        fs.file_info i = try fs.info(path);
+        if (i.is_dir) {
+            foreach (try find_tests(path) as f) {
+                out.push(f);
+            }
+        } elseif (n.ends_with(".ppl") && !n.starts_with("_") && dir != ".") {
+            out.push(path);
+        }
+    }
+    return out;
+}
+
+fn read_test(string file): !want {
+    want w = want(file: file);
+    foreach ((try fs.read_text(file)).split("\n") as l) {
+        if (!l.starts_with("// ")) {
+            break;
+        }
+        int at = l.find(":") ?? -1;
+        if (at < 0) {
+            continue;
+        }
+        array<string> head = l.slice(3, at).split(" ");
+        string text = l.slice(at + 1);
+        text = text.starts_with(" ") ? text.slice(1) : text;
+        string word = head.get(0) ?? "";
+        if (word == "rule") {
+            w.rules = text.split(" ");
+        } elseif (word == "out") {
+            w.out.push(text);
+        } elseif (word == "error" || word == "warning" || word == "panic") {
+            if (w.kind != "run" && w.kind != word) {
+                w.bad = "a test has errors, warnings or a panic, not two of them";
+            }
+            w.kind = word;
+            w.says.push(text);
+            string line = head.last() ?? "";
+            w.lines.push(head.length == 3 ? (head.get(1) ?? "") + ":" + line : (head.length == 2 ? line : ""));
+        } elseif (word == "exit") {
+            w.code = number(text, 0);
+        } elseif (word == "stderr") {
+            w.stderr.push(text);
+        } elseif (word == "todo") {
+            w.todo = text;
+        } else {
+            w.bad = "no such word in the head: " + word;
+        }
+    }
+    if (w.rules.is_empty()) {
+        w.bad = "the test names no rule";
+    }
+    return w;
+}
+
+// Whether some line of the messages is at `line` and has the text.
+fn told(string messages, string file, string line, string kind, string text): bool {
+    string name = file.split("/").last() ?? file;
+    string place = line.contains(":") ? "{line}:" : "{name}:{line}:";
+    return messages.split("\n").any(fn(string l) => l.contains(place) && l.contains(kind + ": ") && l.contains(text));
+}
+
+// Runs the test, or builds it first when there are options for that.
+fn start(string file, string pplc, bool only_check, array<string> with_options): !process.result {
+    if (only_check || with_options.is_empty()) {
+        return process.run([pplc, only_check ? "check" : "run", file], timeout: 60s);
+    }
+    string program = "_build/" + file.replace("./", "").replace("/", "_").replace(".ppl", "");
+    array<string> command = [pplc, "build", file, "-o", program];
+    command.push(...with_options);
+    process.result built = try process.run(command, timeout: 120s);
+    return built.exit_code != 0 ? built : process.run([program], timeout: 60s);
+}
+
+fn try_one(want w, string pplc, array<string> with_options): !string {
+    if (w.bad != "") {
+        return w.bad;
+    }
+    bool only_check = w.kind == "error" || w.kind == "warning" && w.out.is_empty();
+    process.result r = try start(w.file, pplc, only_check, w.kind == "warning" ? [] : with_options);
+    string out = try r.out_text();
+    string err = try r.err_text();
+    int code = w.kind == "error" ? 1 : (w.kind == "panic" ? 101 : w.code);
+    if (r.exit_code != code) {
+        return "exit code {r.exit_code} and not {code}\n" + err.trim();
+    }
+    foreach (w.says as i => text) {
+        string line = w.lines.get(i) ?? "";
+        bool there = w.kind == "panic" ? err.contains("panic: ") && err.contains(text) && (line == "" || err.contains(":" + line)) : told(err, w.file, line, w.kind, text);
+        if (!there) {
+            return "no {w.kind} at line {line} with `{text}`:\n" + err.trim();
+        }
+    }
+    foreach (w.stderr as text) {
+        if (!err.contains(text)) {
+            return "standard error has no `{text}`:\n" + err.trim();
+        }
+    }
+    if (w.kind == "error") {
+        // Every line with an error is one that the test names.
+        string name = (w.file.split("/").last() ?? "") + ":";
+        foreach (err.split("\n") as l) {
+            int at = l.find(name) ?? -1;
+            if (at >= 0 && l.contains(": error: ")) {
+                string line = l.slice(at + name.length).split(":").get(0) ?? "";
+                if (!w.lines.any(fn(string x) => x == line)) {
+                    return "an error at line {line}, too:\n" + err.trim();
+                }
+            }
+        }
+        return "";
+    }
+    string all = w.out.join("\n") + (w.out.is_empty() ? "" : "\n");
+    if (only_check || out == all || out + "\n" == all) {
+        return "";
+    }
+    return "it writes\n" + out + "and not\n" + all;
+}
+
+fn work(array<want> tests, string pplc, array<string> with_options, int first, int step): array<answer> {
+    array<answer> out = [];
+    foreach (tests as i => w) {
+        if (i % step != first) {
+            continue;
+        }
+        if (why = try_one(w, pplc, with_options) is) {
+            string: out.push(answer(file: w.file, ok: why == "", why: why));
+            error: out.push(answer(file: w.file, ok: false, why: why.message));
+        }
+    }
+    return out;
+}
+
+// The rules of language.md, by number: `‹5.4-2›` at the end of a line.
+fn rules_of(string file): !array<string> {
+    array<string> out = [];
+    foreach ((try fs.read_text(file)).split("\n") as l) {
+        if (l.ends_with("›")) {
+            int at = l.find("‹") ?? 0;
+            out.push(l.slice(at + 1, l.length - 1));
+        }
+    }
+    return out;
+}
+
+string pplc = "pplc";
+int jobs = 12;
+string rules = "";
+bool show_todo = false;
+array<string> with_options = [];
+array<string> words = [];
+array<string> args = process.args();
+for (int i = 1; i < args.length; i++) {
+    string a = args[i];
+    string next = args.get(i + 1) ?? "";
+    if (a == "--pplc") {
+        pplc = next;
+        i++;
+    } elseif (a == "--jobs") {
+        jobs = number(next, 12).max(1);
+        i++;
+    } elseif (a == "--rules") {
+        rules = next;
+        i++;
+    } elseif (a == "--with") {
+        with_options.push(next);
+        i++;
+    } elseif (a == "--todo") {
+        show_todo = true;
+    } else {
+        words.push(a);
+    }
+}
+
+if (!with_options.is_empty()) {
+    if (!fs.exists("_build")) {
+        try fs.make_dir("_build");
+    }
+}
+duration began = time.monotonic();
+array<want> tests = [];
+foreach (try find_tests(".") as f) {
+    if (words.is_empty() || words.any(fn(string x) => f.contains(x))) {
+        tests.push(try read_test(f));
+    }
+}
+array<thread<array<answer>>> threads = [];
+for (int k = 0; k < jobs; k++) {
+    threads.push(spawn work(tests, pplc, with_options, k, jobs));
+}
+map<string, answer> got = [];
+foreach (wait threads as part) {
+    foreach (part as a) {
+        got[a.file] = a;
+    }
+}
+
+int good = 0;
+int waiting = 0;
+int bad = 0;
+set<string> covered = set();
+foreach (tests as w) {
+    answer a = got.get(w.file, answer(file: w.file, ok: false, why: "it did not run"));
+    foreach (w.rules as r) {
+        discard covered.add(r);
+    }
+    if (w.todo != "") {
+        if (a.ok) {
+            bad++;
+            echo "NOW PASSES  ", w.file, ": take out its `todo`\n";
+        } else {
+            waiting++;
+            if (show_todo) {
+                echo "todo  ", w.file, "  ", w.todo, "\n";
+            }
+        }
+    } elseif (a.ok) {
+        good++;
+    } else {
+        bad++;
+        echo "FAIL  ", w.file, "\n      ", a.why.replace("\n", "\n      "), "\n";
+    }
+}
+echo "{good} pass, {bad} fail, {waiting} wait for what is not built";
+echo " (", (time.monotonic() - began).to_millis() / 1000, " s)\n";
+if (rules != "") {
+    array<string> all = try rules_of(rules);
+    set<string> known = set();
+    foreach (all as r) {
+        discard known.add(r);
+    }
+    foreach (covered.to_array() as r) {
+        if (!known.has(r)) {
+            echo "no such rule: ", r, "\n";
+            bad++;
+        }
+    }
+    // Rules that need none: their numbers up to a `:`, then the reason.
+    set<string> needless = set();
+    foreach ((try fs.read_text("without_test.txt")).split("\n") as l) {
+        if (!l.starts_with("#")) {
+            foreach ((l.split(":").get(0) ?? "").split(" ") as r) {
+                if (covered.has(r)) {
+                    echo "has a test and is in without_test.txt: ", r, "\n";
+                    bad++;
+                }
+                discard needless.add(r);
+            }
+        }
+    }
+    array<string> without = all.filter(fn(string r) => !covered.has(r));
+    array<string> missing = without.filter(fn(string r) => !needless.has(r));
+    echo all.length - without.length, " of ", all.length, " rules have a test, ", without.length - missing.length, " need none, ", missing.length, " are missing\n";
+    if (show_todo) {
+        echo missing.join(" "), "\n";
+    }
+}
+return bad == 0 ? 0 : 1;

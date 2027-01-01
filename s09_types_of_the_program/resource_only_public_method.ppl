@@ -1,0 +1,8 @@
+// rule: 9.6-29
+// error 6: private
+@rule.resource_only type descriptor = int;
+resource file {
+    private descriptor fd = descriptor(1);
+    fn get(): descriptor { return this.fd; }
+    destruct { }
+}

@@ -1,0 +1,5 @@
+// rule: 3.1-8 3.1-6
+// out: 5 24
+record wide { int8 a; int128 b; }
+array<wide> all = [wide(a: 1i8, b: 5i128)];
+echo (try all[0]).b, " ", 24, "\n";

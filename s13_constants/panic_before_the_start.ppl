@@ -1,0 +1,4 @@
+// rule: 13.2-5
+// panic 3: early
+class a { static int n = a.f(); static fn f(): int { panic("early"); } }
+echo "never", a.n;

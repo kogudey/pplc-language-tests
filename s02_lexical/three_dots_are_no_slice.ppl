@@ -1,0 +1,4 @@
+// rule: 2.5-1
+// error 4: expected
+array<int> a = [1, 2, 3];
+array<int> b = a[1...];

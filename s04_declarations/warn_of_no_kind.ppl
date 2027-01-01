@@ -1,0 +1,5 @@
+// rule: 4.8-1 4.9-6
+// error 4: warn.other
+// error 5: field
+class box { @warn.other int a = 1; }
+@warn.unset fn f() { }

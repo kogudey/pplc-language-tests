@@ -1,0 +1,17 @@
+// rule: 11.11-11 11.11-2
+// out: 1 2000
+shared class a {
+    private int n = 1;
+    private array<int> xs = [1, 2, 3];
+    fn up(): fn(): int { return fn(): int { this.n = this.n + 1; return this.n; }; }
+    fn above(): int { return this.xs.filter(fn(int x) => x > this.n + 1).length; }
+    fn now(): int { return this.n; }
+}
+fn work(fn(): int f) { for (int i = 0; i < 1000; i++) { discard f(); } }
+shared a x = new a();
+echo x.above(), " ";
+fn(): int f = x.up();
+thread<void> p = spawn work(f);
+thread<void> q = spawn work(f);
+wait p, q;
+echo x.now() - 1, "\n";

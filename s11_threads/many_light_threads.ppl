@@ -1,0 +1,7 @@
+// rule: 11.10-1 11.10-3
+// out: 5000
+import std.time;
+fn nap(): int { time.sleep(20ms); return 1; }
+array<thread<int>> all = [];
+foreach (range(1, 5000) as i) { all.push(spawn nap()); }
+echo (wait all).sum(), "\n";

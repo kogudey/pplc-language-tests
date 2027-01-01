@@ -1,0 +1,11 @@
+// rule: 7.2-11
+// out: 1
+// error 10: items
+class box { array<?string> items = ["a"]; }
+box b = new box();
+if (b.items[0] is string) {
+    b.items.push(null);
+    echo b.items[0].length;
+    b.items.reverse();
+    echo b.items[0].length;
+}

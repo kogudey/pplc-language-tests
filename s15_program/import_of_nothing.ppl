@@ -1,0 +1,3 @@
+// rule: 15.1-2
+// error 3: nothing
+import _parts._nothing;

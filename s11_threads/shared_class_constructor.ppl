@@ -1,0 +1,11 @@
+// rule: 11.11-10
+// error 6: whole
+shared class a {
+    private int n = 1;
+    construct() {
+        keep(this);
+        this.up();
+    }
+    fn up() { this.n++; }
+}
+fn keep(shared a x) { x.up(); }

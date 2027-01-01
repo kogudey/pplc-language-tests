@@ -1,0 +1,5 @@
+// rule: 9.3-1 9.3-5
+// error 4: expected
+class a {
+    init (int n) { }
+}

@@ -1,0 +1,6 @@
+// rule: 6.6-7
+// out: paid
+@exhaustive
+enum state { new_one; paid; }
+state s = state.paid;
+if (s == state.paid) { echo "paid\n"; } else { echo "other\n"; }

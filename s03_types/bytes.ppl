@@ -1,0 +1,10 @@
+// rule: 3.2-8
+// out: 4 137 80 null true abc 195 188
+bytes b = b"\x89PN";
+bytes c = b + b"G";
+echo c.length, " ", c[0], " ", c[1], " ", c.get(4) is null ? "null" : "", " ", c == b"\x89PNG", " ";
+echo try string.from_utf8(b"abc");
+foreach ("ü".bytes() as x) {
+    echo " ", x;
+}
+echo "\n";

@@ -1,0 +1,8 @@
+// rule: 3.12-39 3.12-42
+// out: error 2
+import std.json;
+record span { int start; int end; }
+fn in_order(span s): bool { return s.start <= s.end; }
+@rule.check(in_order) type period = span;
+echo json.decode('{"start": 3, "end": 2}', period) is error ? "error" : "", " ";
+echo (try json.decode('{"start": 1, "end": 2}', period)).end, "\n";

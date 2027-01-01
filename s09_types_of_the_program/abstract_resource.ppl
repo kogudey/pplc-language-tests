@@ -1,0 +1,17 @@
+// rule: 9.6-3
+// out: 7 child inner parent
+resource part { destruct { echo "inner "; } }
+abstract resource base {
+    int n;
+    construct(int n) { this.n = n; }
+    fn get(): int { return this.n; }
+    destruct { echo "parent\n"; }
+}
+resource child extends base {
+    private part p = new part();
+    construct() { parent.construct(7); }
+    destruct { echo "child "; }
+}
+fn show(base b) { echo b.get(), " "; }
+child c = new child();
+show(c);

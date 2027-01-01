@@ -1,0 +1,24 @@
+// rule: 11.5-1 11.5-2 11.5-4 3.5-4
+// out: acquired busy timed_out acquired 1
+import std.time;
+fn name(lockresult r): string {
+    return if (r ==) {
+        lockresult.acquired: "acquired";
+        lockresult.busy: "busy";
+        lockresult.timed_out: "timed_out";
+    };
+}
+fn hold(shared int n, channel<int> go) {
+    lock n { go.send(1); time.sleep(300ms); n = 1; }
+}
+shared int n = 0;
+channel<int> go = channel<int>(capacity: 1);
+lockresult a = lock nowait n { n = 0; };
+thread<void> t = spawn hold(n, go);
+discard go.receive();
+lockresult b = lock nowait n { n = 5; };
+lockresult c = lock wait 10ms n { n = 5; };
+lockresult d = lock wait 10s read (n) { echo ""; };
+wait t;
+echo name(a), " ", name(b), " ", name(c), " ", name(d), " ";
+lock n { echo n, "\n"; }

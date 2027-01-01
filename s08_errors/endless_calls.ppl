@@ -1,0 +1,4 @@
+// rule: 8.5-9
+// panic: stack
+fn deep(int n): int { return n == -1 ? 0 : deep(n + 1) + 1; }
+echo deep(0);

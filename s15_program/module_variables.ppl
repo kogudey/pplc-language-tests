@@ -1,0 +1,8 @@
+// rule: 15.3-8 15.3-9
+// out: 2 null 1
+static int count = 1;
+static ?string name;
+static readonly int first = count;
+fn up() { count += 1; }
+up();
+echo count, " ", name is null ? "null" : "", " ", first, "\n";

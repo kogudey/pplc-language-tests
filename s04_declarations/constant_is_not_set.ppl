@@ -1,0 +1,4 @@
+// rule: 4.2-1
+// error 4: constant
+const int a = 1;
+a = 2;

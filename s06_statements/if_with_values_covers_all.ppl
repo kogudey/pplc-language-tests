@@ -1,0 +1,8 @@
+// rule: 6.6-6
+// error 5: does not cover `blue`
+enum color { red; green; blue; }
+color c = color.red;
+if (c ==) {
+    color.red: echo "r";
+    color.green: echo "g";
+}

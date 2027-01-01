@@ -1,0 +1,6 @@
+// rule: 3.5-3
+// out: 404 200 null low
+enum code: int { ok = 200; not_found = 404; }
+enum level: string { low = "low"; high = "high"; }
+echo code.not_found.value, " ", (code.from(200) ?? code.not_found).value, " ";
+echo code.from(1) is null ? "null" : "", " ", level.low.value, "\n";

@@ -1,0 +1,7 @@
+// rule: 3.12-16
+// panic 6: digit
+@rule.range(0, 9) type digit = int;
+int n = 9;
+digit d = 0;
+@wrapping d = digit(n + 1);
+echo d;

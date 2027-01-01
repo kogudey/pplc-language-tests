@@ -1,0 +1,18 @@
+// rule: 6.3-3 6.3-4 6.3-5
+// out: 3 2 1
+import std.iter;
+class countdown implements iter.iterable<int> {
+    construct(private int from) {}
+    fn iterate(): iter.iterator<int> { return new down(this.from); }
+}
+class down implements iter.iterator<int> {
+    construct(private int at) {}
+    fn next(): int|iter.end {
+        if (this.at == 0) { return iter.end(); }
+        this.at -= 1;
+        return this.at + 1;
+    }
+}
+array<string> all = [];
+foreach (new countdown(3) as n) { all.push("{n}"); }
+echo all.join(" "), "\n";

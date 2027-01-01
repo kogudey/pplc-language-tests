@@ -1,0 +1,4 @@
+// rule: 3.12-34
+// error 4: rule
+fn problem(array<int> a): ?string { return null; }
+@rule.check(problem) type list = array<int>;

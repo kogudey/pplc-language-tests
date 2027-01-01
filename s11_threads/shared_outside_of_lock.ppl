@@ -1,0 +1,6 @@
+// rule: 11.4-3
+// error 5: lock
+// error 6: lock
+shared int n = 0;
+n = 1;
+echo n;

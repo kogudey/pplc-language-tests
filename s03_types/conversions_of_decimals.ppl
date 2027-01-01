@@ -1,0 +1,4 @@
+// rule: 3.11-4
+// out: 5 0.1 12.5 12 12.50 12.50
+decimal d = 12.50;
+echo decimal(5), " ", decimal(0.1), " ", float(d), " ", int(d), " ", string(d), " ", try decimal.parse("12.50"), "\n";

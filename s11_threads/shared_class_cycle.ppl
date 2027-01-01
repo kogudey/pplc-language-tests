@@ -1,0 +1,13 @@
+// rule: 11.11-13
+// out: done
+shared class node {
+    private ?shared node next = null;
+    fn to(shared node n) { this.next = n; }
+}
+for (int i = 0; i < 1000; i++) {
+    shared node a = new node();
+    shared node b = new node();
+    a.to(b);
+    b.to(a);
+}
+echo "done\n";

@@ -1,0 +1,6 @@
+// rule: 2.2-6 2.2-9
+// out: 9 x
+const int MAX_USERS = 9;
+fn max_users(): int { return MAX_USERS; }
+class box { static readonly string NAME = "x"; const int SIZE = 2; }
+echo max_users(), " ", box.NAME, "\n";

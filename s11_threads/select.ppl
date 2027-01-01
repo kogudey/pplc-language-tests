@@ -1,0 +1,17 @@
+// rule: 11.8-1 11.8-2 11.8-3 11.8-4 11.8-8
+// out: none sent got 5 closed late
+channel<int> a = channel<int>(capacity: 1);
+select { ?int n = a.receive(): echo "?"; default: echo "none "; }
+select { a.send(5): echo "sent "; timeout 5s: echo "?"; }
+foreach (range(1, 3) as i) {
+    select {
+        ?int n = a.receive(): {
+            if (n is null) { echo "closed "; break; }
+            echo "got ", n, " ";
+            a.close();
+            continue;
+        }
+    }
+}
+channel<int> b = channel<int>(capacity: 1);
+select { auto n = b.receive(): echo "?"; timeout 5ms: echo "late\n"; }

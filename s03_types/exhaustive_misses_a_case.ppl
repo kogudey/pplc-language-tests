@@ -1,0 +1,6 @@
+// rule: 3.5-5
+// error 6: paid
+@exhaustive
+enum state { new_one; paid; }
+state s = state.paid;
+echo if (s ==) { state.new_one: 1; };

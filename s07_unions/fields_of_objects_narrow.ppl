@@ -1,0 +1,11 @@
+// rule: 7.2-5
+// out: two two x
+class node { construct(public string name) { } public ?node next = null; array<?string> items = ["x"]; }
+node a = new node("one");
+node b = new node("b");
+a.next = new node("two");
+echo a.next.name;
+b.next = a.next;
+echo " ", b.next.name;
+int i = 0;
+if (a.items[i] is string) { echo " ", a.items[i], "\n"; }

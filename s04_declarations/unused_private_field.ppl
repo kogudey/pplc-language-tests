@@ -1,0 +1,6 @@
+// rule: 4.9-3
+// warning 4: total
+class box {
+    private int total = 1;
+}
+discard new box();

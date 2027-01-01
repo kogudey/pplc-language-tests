@@ -1,0 +1,9 @@
+// rule: 10.6-3 9.1-15
+// out: ab q, ba r, true
+record pair<A, B> { A a; B b; }
+type ab = pair<int, string>;
+fn show(ab|pair<string, int> u): string { return u is ab ? "ab " + u.b : "ba " + u.a; }
+echo show(pair(a: 1, b: "q")), ", ", show(pair(a: "r", b: 1)), ", ";
+class c<T> { public T v; construct(T v) { this.v = v; } }
+fn text_one(c<int>|c<string> x): bool { return x is c<string>; }
+echo text_one(new c("a")), "\n";

@@ -1,0 +1,7 @@
+// rule: 4.2-1
+// out: 100 200 3
+record point { int x; }
+const int most = 100;
+const point p = point(x: 3);
+class limits { const int users = most * 2; }
+echo most, " ", limits.users, " ", p.x, "\n";

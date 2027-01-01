@@ -1,0 +1,6 @@
+// rule: 7.5-1 7.5-2
+// out: 6 error
+fn number(bool ok): !int { return ok ? 5 : error("no"); }
+fn more(bool ok): !int { int n = try number(ok); return n + 1; }
+!int a = more(true);
+echo a is int ? a : 0, " ", more(false) is error ? "error" : "", "\n";

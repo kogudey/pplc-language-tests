@@ -1,0 +1,5 @@
+// rule: 3.12-20
+// panic 5: ratio
+@rule.range(0.0, 1.0) type ratio = float;
+float zero = 0.0;
+echo ratio(zero / zero);

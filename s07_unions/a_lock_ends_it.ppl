@@ -1,0 +1,10 @@
+// rule: 7.2-10 7.2-15
+// error 8: name
+class box { public ?string name = "a"; }
+shared int n = 0;
+fn f(box b, shared int n) {
+    if (b.name is string) {
+        lock n { n = 1; }
+        echo b.name.length;
+    }
+}

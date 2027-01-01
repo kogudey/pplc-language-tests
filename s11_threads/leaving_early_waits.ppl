@@ -1,0 +1,13 @@
+// rule: 11.3-4
+// out: thread left
+import std.time;
+fn slow() { time.sleep(30ms); echo "thread "; }
+fn bad(): !int { return error("x"); }
+fn f(): !int {
+    thread<void> t = spawn slow();
+    int n = try bad();
+    wait t;
+    return n;
+}
+discard f();
+echo "left\n";

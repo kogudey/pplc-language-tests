@@ -1,0 +1,6 @@
+// rule: 3.11-6
+// out: 5 error
+@rule.range(0, 9) type digit = int;
+digit d = 5;
+int n = d;
+echo n, " ", digit.checked(n * 2) is error ? "error" : "", "\n";

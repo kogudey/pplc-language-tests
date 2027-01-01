@@ -1,0 +1,6 @@
+// rule: 5.14-4
+// out: 1 9
+array<int> a = [1, 2, 3];
+array<int> b = a[0..2];
+try b[0] = 9;
+echo a.get(0) ?? -1, " ", b.get(0) ?? -1, "\n";

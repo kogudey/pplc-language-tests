@@ -1,0 +1,5 @@
+// rule: 3.7-2
+// out: 0 0
+array<int> a = [];
+map<int, int> m = [];
+echo a.length, " ", m.length, "\n";

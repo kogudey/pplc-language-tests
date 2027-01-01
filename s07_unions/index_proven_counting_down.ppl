@@ -1,0 +1,4 @@
+// rule: 7.8-5
+// out: 3 2 1
+array<int> a = [1, 2, 3];
+for (int i = a.length - 1; i >= 0; i--) { echo a[i], i == 0 ? "\n" : " "; }

@@ -1,0 +1,9 @@
+// rule: 10.5-5 3.1-8
+// out: 1 2 3
+extern c {
+    fn abs(cint n): cint;
+}
+array<int> a = [3, 1, 2];
+a.sort(fn(int x, int y): int => x <=> y);
+foreach (a as i => x) { echo i > 0 ? " " : "", abs(int32(-x)); }
+echo "\n";

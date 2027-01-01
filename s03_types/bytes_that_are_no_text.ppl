@@ -1,0 +1,5 @@
+// rule: 3.2-8
+// out: error A 2
+!string s = string.from_utf8(b"\xff");
+array<byte> a = [65, 66];
+echo s is error ? "error" : "text", " ", try string.from_code_point(65), " ", bytes.of(a).length, "\n";

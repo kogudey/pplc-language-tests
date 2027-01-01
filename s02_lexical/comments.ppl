@@ -1,0 +1,8 @@
+// rule: 2.1-1 2.1-2 2-1
+// out: 1 2
+int a = 1; // to the end /* not open
+/* a block
+   // over lines */ int b = 2;
+echo a,
+    " "
+    , b, "\n";

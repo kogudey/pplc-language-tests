@@ -1,0 +1,19 @@
+// rule: 11.11-9
+// out: 2000 3
+shared class stats {
+    static atomic<int> made;
+    private int n = 0;
+    construct() { discard stats.made.add(1); }
+    fn add() { this.n++; }
+    fn now(): int { return this.n; }
+}
+class app { static shared stats all = new stats(); }
+static shared stats other = new stats();
+fn work() {
+    for (int i = 0; i < 1000; i++) { app.all.add(); }
+    other.add();
+}
+thread<void> a = spawn work();
+thread<void> b = spawn work();
+wait a, b;
+echo app.all.now(), " ", stats.made.load() + other.now() - 1, "\n";

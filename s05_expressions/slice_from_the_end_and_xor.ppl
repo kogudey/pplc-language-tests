@@ -1,0 +1,7 @@
+// rule: 5.14-5
+// out: 3 4
+array<int> a = [1, 2, 3];
+array<int> b = [1, 2, 3, 4];
+int x = 5;
+int y = 6;
+echo a[^1..].get(0) ?? 0, " ", b[x ^ y..].get(0) ?? 0, "\n";

@@ -1,0 +1,7 @@
+// rule: 3.2-5 3.2-11
+// out: n=5 1.5 true 2.50 p(1)
+record point {
+    int x;
+    fn to_string(): string { return "p({this.x})"; }
+}
+echo "n=" + 5 + " " + 1.5 + " " + true + " " + 2.50d + " " + point(x: 1), "\n";

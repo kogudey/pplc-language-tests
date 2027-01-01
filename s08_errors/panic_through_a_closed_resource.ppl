@@ -1,0 +1,7 @@
+// rule: 8.5-7
+// panic 7: r
+resource res { int n = 1; destruct { } }
+class box { construct(readonly res r) { } }
+fn make(): box { res r = new res(); return new box(r); }
+box b = make();
+echo b.r.n;

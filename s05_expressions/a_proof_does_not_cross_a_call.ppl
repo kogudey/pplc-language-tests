@@ -1,0 +1,8 @@
+// rule: 5.4-13 5.4-15 5.4-19
+// error 6: digit
+// error 8: 1..10
+@rule.range(0, 9) type digit = int;
+fn five(): int { return 5; }
+digit a = five();
+digit b = 3;
+digit c = b + 1;

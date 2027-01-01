@@ -1,0 +1,4 @@
+// rule: 5.17-3
+// error 4: a matrix has two indexes
+matrix<int> a = matrix(1, 1);
+echo a[0];

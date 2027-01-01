@@ -1,0 +1,3 @@
+// rule: 2.3-4
+// error 3: weak
+int weak = 1;

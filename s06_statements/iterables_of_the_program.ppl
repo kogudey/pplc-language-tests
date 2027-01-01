@@ -1,0 +1,24 @@
+// rule: 6.3-2 6.3-5 6.3-6
+// out: 11 12 13 21 22 23 31 32 33 | 1 2 3 4
+import std.iter;
+class counter implements iter.iterable<int> {
+    int most = 3;
+    fn iterate(): iter.iterator<int> { return new steps(this); }
+}
+class steps implements iter.iterator<int> {
+    private int at = 0;
+    construct(private readonly counter of) { }
+    fn next(): int|iter.end {
+        if (this.at >= this.of.most) { return iter.end(); }
+        this.at++;
+        return this.at;
+    }
+}
+counter c = new counter();
+foreach (c as a) { foreach (c as b) { echo a, b, " "; } }
+echo "|";
+foreach (c as a) {
+    if (a == 2) { c.most = 4; }
+    echo " ", a;
+}
+echo "\n";

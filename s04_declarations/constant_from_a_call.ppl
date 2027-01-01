@@ -1,0 +1,4 @@
+// rule: 4.2-1
+// error 4: constant
+fn f(): int { return 1; }
+const int a = f();

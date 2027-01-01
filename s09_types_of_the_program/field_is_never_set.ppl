@@ -1,0 +1,6 @@
+// rule: 9.3-6
+// error 4: x
+class a {
+    int x;
+    construct(bool b) { if (b) { this.x = 1; } }
+}

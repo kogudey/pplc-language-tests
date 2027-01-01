@@ -1,0 +1,7 @@
+// rule: 11.3-2 11.3-3
+// out: 1 2
+fn one(): int { return 1; }
+fn start(): thread<int> { return spawn one(); }
+thread<int> t = start();
+array<thread<int>> all = [start(), start()];
+echo wait t, " ", (wait all).sum(), "\n";

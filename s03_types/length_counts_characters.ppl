@@ -1,0 +1,8 @@
+// rule: 3.2-6
+// out: 5 7 g r ü ß e
+string s = "grüße";
+echo s.length, " ", s.bytes().length;
+foreach (s.chars() as c) {
+    echo " ", c;
+}
+echo "\n";

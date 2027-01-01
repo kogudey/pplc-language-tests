@@ -1,0 +1,4 @@
+// rule: 7.3-7
+// error 4: string
+int|bool a = 1;
+if (a is string) { echo "no"; }

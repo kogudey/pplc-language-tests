@@ -1,0 +1,8 @@
+// rule: 8.5-13
+// panic 8: stop
+resource file {
+    construct() {}
+    destruct { echo "closed"; }
+}
+file f = new file();
+panic("stop");

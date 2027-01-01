@@ -1,0 +1,4 @@
+// rule: 4.8-1
+// error 3: nothing
+@nothing
+fn f(): int { return 1; }

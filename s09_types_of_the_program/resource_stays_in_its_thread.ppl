@@ -1,0 +1,9 @@
+// rule: 9.2-8
+// error 8: thread
+resource db { int n = 1; destruct { } }
+class row { construct(readonly db db) { } }
+fn work(row r): int { return 1; }
+db d = new db();
+row r = new row(d);
+thread<int> t = spawn work(r);
+discard wait t;

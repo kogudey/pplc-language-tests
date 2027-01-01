@@ -1,0 +1,9 @@
+// rule: 10.4-1 10.4-2 10.4-3
+// out: 8 15 15 5
+int base = 5;
+auto double = fn(int x): int => x * 2;
+auto add = fn(int x): int { return x + base; } using (base);
+auto short = fn(int x) => x + base;
+echo double(4), " ", add(10), " ";
+base = 100;
+echo short(10), " ", add(0), "\n";

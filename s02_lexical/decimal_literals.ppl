@@ -1,0 +1,5 @@
+// rule: 2.4-2
+// out: 12.50 0.1 true
+decimal price = 12.50;
+decimal tenth = 0.1d;
+echo price, " ", tenth, " ", tenth + 0.2d == 0.3d, "\n";

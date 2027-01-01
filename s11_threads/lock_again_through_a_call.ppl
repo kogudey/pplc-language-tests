@@ -1,0 +1,13 @@
+// rule: 11.4-7
+// out: busy
+// panic 10: lock
+shared int n = 0;
+fn try_it(shared int n): string {
+    lockresult r = lock nowait n { n = 2; };
+    return r == lockresult.busy ? "busy" : "other";
+}
+fn again(shared int n) {
+    lock n { n = 1; }
+}
+lock n { echo try_it(n), "\n"; }
+lock n { again(n); }

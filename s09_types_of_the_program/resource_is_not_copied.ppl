@@ -1,0 +1,5 @@
+// rule: 9.6-4
+// error 5: move
+resource a { destruct { } }
+a x = new a();
+a y = x;

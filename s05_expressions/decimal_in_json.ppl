@@ -1,0 +1,6 @@
+// rule: 5.13-12
+// out: {"p":"12.50"} 12.50
+import std.json;
+record item { decimal p; }
+string s = try json.encode(item(p: 12.50));
+echo s, " ", (try json.decode(s, item)).p, "\n";

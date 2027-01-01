@@ -1,0 +1,6 @@
+// rule: 10.5-2
+// out: 6
+interface binary(int a, int b): int;
+class numbers { static fn times(int x, int y): int { return x * y; } }
+binary b = numbers.times;
+echo b(2, 3), "\n";

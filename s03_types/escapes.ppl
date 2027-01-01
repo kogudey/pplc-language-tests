@@ -1,0 +1,5 @@
+// rule: 3.2-2 3.2-3
+// out: a	b\"{A
+// out: raw {x} \n '\
+echo "a\tb\\\"\{\u{41}\n";
+echo 'raw {x} \n \'\\', "\n";

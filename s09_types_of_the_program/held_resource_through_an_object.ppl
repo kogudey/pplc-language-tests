@@ -1,0 +1,20 @@
+// rule: 9.2-9
+// out: db
+// panic 13: held
+resource result { construct(int n) { } destruct { } }
+resource db {
+    fn exec(): int { return 1; }
+    @holds(this, exec) fn query(): result { return new result(1); }
+    fn name(): string { return "db"; }
+    destruct { }
+}
+class row {
+    construct(readonly db db) { }
+    fn run(): int { return this.db.exec(); }
+    fn name(): string { return this.db.name(); }
+}
+db d = new db();
+row r = new row(d);
+result all = d.query();
+echo r.name(), "\n";
+echo r.run();

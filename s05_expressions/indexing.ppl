@@ -1,0 +1,5 @@
+// rule: 5.9-3
+// out: 1 b 2
+array<int> a = [1];
+map<string, int> m = ["x" => 2];
+echo try a[0], " ", "abc"[1], " ", try m["x"], "\n";

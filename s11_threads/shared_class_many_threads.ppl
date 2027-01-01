@@ -1,0 +1,28 @@
+// rule: 11.11-1 11.11-2 11.11-7
+// out: 8000 8000 8008
+shared class stats implements adds {
+    protected int n = 0;
+    fn add() { this.n = this.n + 1; }
+    fn now(): int { return this.n; }
+}
+shared class twice extends stats {
+    private int calls = 0;
+    fn add() { this.calls++; parent.add(); }
+    fn both(): int { return this.n + this.calls; }
+}
+interface adds { fn add(); }
+fn one(adds a) { a.add(); }
+fn work(shared stats s, shared twice t) {
+    for (int i = 0; i < 1000; i++) {
+        s.add();
+        one(t);
+    }
+}
+shared stats s = new stats();
+shared twice t = new twice();
+array<thread<void>> all = [];
+for (int i = 0; i < 8; i++) { all.push(spawn work(s, t)); }
+wait all;
+echo s.now(), " ", t.now(), " ";
+for (int i = 0; i < 4; i++) { t.add(); }
+echo t.both() - 8000, "\n";

@@ -1,0 +1,5 @@
+// rule: 10.1-11
+// error 4: variable number
+extern c {
+    fn printf(readonly cstring format, cint ...values): cint;
+}

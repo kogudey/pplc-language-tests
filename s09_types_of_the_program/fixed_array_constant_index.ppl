@@ -1,0 +1,5 @@
+// rule: 9.1-5
+// error 5: range
+record inbox { string[3] messages; }
+inbox a = inbox();
+echo a.messages[3];

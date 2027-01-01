@@ -1,0 +1,7 @@
+// rule: 9.2-23
+// out: true private true
+import std.reflect;
+class a { private(set) int x = 1; }
+foreach (reflect.of(a).fields() as f) {
+    echo f.modifiers.contains("public"), " ", f.set_visibility(), " ", f.modifiers.contains("private(set)"), "\n";
+}

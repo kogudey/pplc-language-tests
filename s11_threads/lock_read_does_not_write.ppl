@@ -1,0 +1,4 @@
+// rule: 11.4-5
+// error 4: read
+shared int n = 0;
+lock read n { n = 1; }

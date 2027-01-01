@@ -1,0 +1,21 @@
+// rule: 9.6-14 9.6-15 9.6-16 9.6-17
+// error 17: held
+// error 18: holds
+resource result { construct() { } destruct { } }
+resource db {
+    string host = "h";
+    private fn exec(): int { return 1; }
+    fn run(): int { return this.exec(); }
+    @holds(this, exec) fn query(): result { return new result(); }
+    fn escape(string s): string { return s; }
+    destruct { }
+}
+fn whole(db d) { }
+db d = new db();
+result r = d.query();
+echo d.escape("a"), d.host;
+echo d.run();
+whole(d);
+close r;
+echo d.run();
+whole(d);

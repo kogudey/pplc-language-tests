@@ -1,0 +1,14 @@
+// rule: 3.8-1
+// out: 9 x
+class cell<T> {
+    T item;
+    construct(T item) { this.item = item; }
+}
+fn largest<T is comparable>(array<T> items, T first): T {
+    T best = first;
+    foreach (items as x) {
+        if (x > best) { best = x; }
+    }
+    return best;
+}
+echo largest([4, 9, 2], 0), " ", new cell<string>("x").item, "\n";

@@ -1,0 +1,14 @@
+// rule: 9.8-1 9.8-2
+// out: true 1 one closed end
+resource db {
+    string name;
+    construct(string n) { this.name = n; }
+    destruct { echo this.name, " closed "; }
+}
+resource_map<int, db> all = new resource_map<int, db>();
+all.set(1, new db("one"));
+echo all.has(1), " ", all.length, " ";
+{
+    db mine = try all.take(1);
+}
+echo all.is_empty() ? "end\n" : "";

@@ -1,0 +1,9 @@
+// rule: 9.1-15 3.9-1
+// out: {"items":[{"name":"a"}],"total":1} 1 true
+import std.json;
+record page<T> { array<T> items; int total; }
+record user { string name; }
+auto p = page(items: [user(name: "a")], total: 1);
+string s = try json.encode(p);
+auto back = try json.decode(s, page<user>);
+echo s, " ", back.items.length, " ", back == p, "\n";

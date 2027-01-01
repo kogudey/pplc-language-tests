@@ -1,0 +1,5 @@
+// rule: 3.12-5
+// error 4: one of
+@rule.range(0, 9)
+@rule.range(0, 5)
+type a = int;

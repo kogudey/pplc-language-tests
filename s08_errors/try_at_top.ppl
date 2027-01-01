@@ -1,0 +1,5 @@
+// rule: 8.3-3 15.3-4
+// exit: 1
+// stderr: error: disk full
+fn save(): !int { return error("disk full"); }
+echo try save();

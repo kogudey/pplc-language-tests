@@ -1,0 +1,4 @@
+// rule: 5.8-1
+// error 4: bool
+string s = "x";
+echo s ? 1 : 2;

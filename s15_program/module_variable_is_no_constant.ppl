@@ -1,0 +1,4 @@
+// rule: 15.3-9
+// error 4: constant
+static int count = 1;
+const int a = count;

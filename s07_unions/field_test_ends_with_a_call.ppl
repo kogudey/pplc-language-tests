@@ -1,0 +1,13 @@
+// rule: 7.2-4 7.2-8 7.2-14
+// error 12: after `trim()` in line 11
+class node {
+    public ?node next = null;
+    public int n = 1;
+    fn trim() { this.next = null; }
+}
+node a = new node();
+a.next = new node();
+if (a.next is node) {
+    a.trim();
+    echo a.next.n;
+}

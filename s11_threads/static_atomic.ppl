@@ -1,0 +1,5 @@
+// rule: 11.6-2
+// error 4: has no initializer
+// error 5: change it with `store(v)`
+static atomic<int> hits = 5;
+hits = 3;

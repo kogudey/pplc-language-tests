@@ -1,0 +1,5 @@
+// rule: 3.12-13 5.4-12
+// error 5: salary
+@rule.range(1000, 100000) type salary = int;
+int n = 5;
+echo salary(n);

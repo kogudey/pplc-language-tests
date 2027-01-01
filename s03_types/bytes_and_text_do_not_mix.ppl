@@ -1,0 +1,4 @@
+// rule: 3.2-9
+// error 4: `+`
+bytes b = b"a";
+echo b + "a";

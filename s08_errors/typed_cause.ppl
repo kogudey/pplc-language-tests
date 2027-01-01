@@ -1,0 +1,8 @@
+// rule: 8.1-4 8.3-13
+// out: read slow 5
+error record slow { int ms; }
+error record db_error { slow cause; }
+fn low(): int|slow { return slow(ms: 5, message: "slow"); }
+fn high(): int|db_error { return try low() as db_error(message: "read"); }
+int|db_error r = high();
+if (r is db_error) { echo r.message, " ", r.cause.message, " ", r.cause.ms, "\n"; }

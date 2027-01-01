@@ -1,0 +1,4 @@
+// rule: 9.1-15
+// error 3: ever larger
+record grow<A> { A a; array<grow<array<A>>> b = []; }
+fn f(grow<int> x) { discard x; }

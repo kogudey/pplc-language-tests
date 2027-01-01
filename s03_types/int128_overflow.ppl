@@ -1,0 +1,6 @@
+// rule: 3.1-4
+// panic 5: overflow
+int128 a = 170141183460469231731687303715884105727;
+int one = 1;
+a = a + one;
+echo a;

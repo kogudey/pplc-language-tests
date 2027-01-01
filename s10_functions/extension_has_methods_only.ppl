@@ -1,0 +1,4 @@
+// rule: 10.8-8
+// error 4: extension
+class a { }
+extend a { int n = 1; }

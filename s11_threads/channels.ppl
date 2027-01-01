@@ -1,0 +1,15 @@
+// rule: 11.7-1 11.7-2 11.7-3
+// out: 1 2 3 end
+channel<int> c = channel<int>(capacity: 1);
+fn fill(channel<int> c) {
+    foreach (range(1, 3) as i) { c.send(i); }
+    c.close();
+}
+thread<void> t = spawn fill(c);
+while (true) {
+    ?int n = c.receive();
+    if (n is null) { break; }
+    echo n, " ";
+}
+wait t;
+echo "end\n";

@@ -1,0 +1,10 @@
+// rule: 11.3-2
+// error 7: r
+resource res { int n = 1; destruct { } }
+fn read(res r): int { return r.n; }
+fn start(): thread<int> {
+    res r = new res();
+    return spawn read(r);
+}
+thread<int> t = start();
+echo wait t;

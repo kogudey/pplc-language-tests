@@ -1,0 +1,4 @@
+// rule: 7.8-1 7.8-2
+// error 4: index_error
+array<int> a = [1, 2];
+int x = a[5];

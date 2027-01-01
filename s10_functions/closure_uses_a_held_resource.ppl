@@ -1,0 +1,16 @@
+// rule: 10.4-4 9.2-9
+// out: db
+// panic 13: held
+resource result { destruct { } }
+resource db {
+    fn exec(): int { return 1; }
+    @holds(this, exec) fn query(): result { return new result(); }
+    fn name(): string { return "db"; }
+    destruct { }
+}
+db d = new db();
+auto name = fn(): string => d.name();
+auto run = fn(): int => d.exec();
+result r = d.query();
+echo name(), "\n";
+echo run();

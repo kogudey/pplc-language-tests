@@ -1,0 +1,14 @@
+// rule: 3.5-1
+// out: 1 2 true ada
+record point { int x; }
+class person { string name = "ada"; }
+enum state { on; off; }
+type spot = point;
+type human = person;
+type mode = state;
+type either = point|person;
+spot s = spot(x: 1);
+point p = spot(x: 2);
+either e = p;
+human h = new human();
+echo s.x, " ", p.x, " ", e is spot && mode.on == state.on, " ", h.name, "\n";

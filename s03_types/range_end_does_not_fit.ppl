@@ -1,0 +1,3 @@
+// rule: 3.12-8
+// error 3: int8
+@rule.range(0, 1000) type a = int8;

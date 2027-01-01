@@ -1,0 +1,12 @@
+// rule: 9.1-9 10.2-1
+// out: 1 5 1
+record large { int a = 1; int b = 2; int c = 3; int d = 4; int e = 5; string f = "x"; }
+class box { large l = large(); }
+fn read(large l, box b): int {
+    b.l.a = 9;
+    return l.a;
+}
+fn change(large l): int { l.a = 5; return l.a; }
+box b = new box();
+large l = large();
+echo read(b.l, b), " ", change(l), " ", l.a, "\n";

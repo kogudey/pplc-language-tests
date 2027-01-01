@@ -1,0 +1,13 @@
+// rule: 12-1 12.3-1 12.3-3 12.5-1 12.1-1
+// out: 200000
+class node { ?node parent = null; array<node> children = []; int n = 1; }
+fn tree(): int {
+    node a = new node();
+    node b = new node();
+    a.children.push(b);
+    b.parent = a;
+    return a.n + b.n;
+}
+int sum = 0;
+for (int i = 0; i < 100000; i++) { sum += tree(); }
+echo sum, "\n";

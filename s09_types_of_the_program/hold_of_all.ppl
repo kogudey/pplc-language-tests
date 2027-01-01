@@ -1,0 +1,11 @@
+// rule: 9.6-14
+// error 11: held
+resource result { destruct { } }
+resource db {
+    string host = "h";
+    @holds(this) fn query(): result { return new result(); }
+    destruct { }
+}
+db d = new db();
+result r = d.query();
+echo d.host;

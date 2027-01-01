@@ -1,0 +1,5 @@
+// rule: 8.3-19 8.3-2 8.3-4
+// out: 1 2
+fn load(): !array<int> { return [1, 2]; }
+foreach (try load() as i => item) { echo i > 0 ? " " : "", item; }
+echo "\n";

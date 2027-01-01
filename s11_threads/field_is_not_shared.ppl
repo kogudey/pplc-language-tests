@@ -1,0 +1,7 @@
+// rule: 11.4-1 11.4-8
+// error 5: write `static shared`
+// error 6: without `shared`
+class c {
+    shared int x = 0;
+    static readonly shared int z = 1;
+}

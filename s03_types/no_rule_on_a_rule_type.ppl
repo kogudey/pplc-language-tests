@@ -1,0 +1,4 @@
+// rule: 3.12-5
+// error 4: small
+@rule.range(0, 9) type small = int;
+@rule.range(0, 5) type tiny = small;

@@ -1,0 +1,7 @@
+// rule: 3.12-6
+// out: ADA 3 7
+@rule.length(2, 20) type human_name = string;
+@rule.range(0, 150) type years = int;
+human_name n = "Ada";
+?years y = null;
+echo n.upper(), " ", n.length, " ", (y ?? 0) + 7, "\n";

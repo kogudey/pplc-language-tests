@@ -1,0 +1,12 @@
+// rule: 5.17-1 5.17-2 5.17-4 5.17-5 5.17-6
+// out: 2 3 7.0 14.0 1.0 | 5.0 11.0
+matrix<float> m = matrix(2, 3);
+m[0, 1] = 7.0;
+matrix<float> d = m * 2.0;
+matrix<float> n = m;
+n[0, 1] = 1.0;
+echo m.rows, " ", m.cols, " ", m[0, 1], " ", d[0, 1], " ", n[0, 1], " | ";
+matrix<float> a = matrix.of([[1.0, 2.0], [3.0, 4.0]]);
+matrix<float> v = matrix.of([[1.0], [2.0]]);
+matrix<float> p = a.dot(v);
+echo p[0, 0], " ", p.transposed()[0, 1], "\n";

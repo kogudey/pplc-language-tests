@@ -1,0 +1,4 @@
+// rule: 9.1-7 9.1-15
+// error 3: contains itself
+record cell<A> { A first; cell<A> again; }
+fn f(cell<int> x) { discard x; }

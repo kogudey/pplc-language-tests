@@ -1,0 +1,25 @@
+// rule: 9.1-15
+// out: 1 1 2 0 true true 7 hi in
+record box<T> { T value; array<T> more = []; }
+record two<T> { box<T> a; box<box<T>> b; }
+auto t = two(a: box(value: 1), b: box(value: box(value: 2)));
+auto u = t;
+t.a.more.push(5);
+echo t.a.value, " ", t.a.more.length, " ", t.b.value.value, " ", u.a.more.length, " ";
+record perhaps<T> { T|undefined v; ?T w = null; }
+auto o = perhaps<int>();
+echo o.v is undefined, " ", o.w is null, " ";
+record grid<T> { T[3] cells; }
+grid<int> g = grid<int>();
+g.cells[1] = 7;
+echo g.cells[1], " ";
+type name_box = box<string>;
+name_box nb = name_box(value: "hi");
+class holder<T> {
+    public array<box<T>> all = [];
+    fn add(T x) { this.all.push(box(value: x)); }
+}
+auto h = new holder<string>();
+h.add("in");
+echo nb.value;
+foreach (h.all as x) { echo " ", x.value; }

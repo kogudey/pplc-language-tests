@@ -1,0 +1,4 @@
+// rule: 11.11-7
+// error 4: shared class
+class a { }
+shared class b extends a { }

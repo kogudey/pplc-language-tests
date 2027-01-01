@@ -1,0 +1,13 @@
+// rule: 9-1 9.1-8 9.2-1 5.5-2
+// out: 1 2 2 closed
+record a { int n; }
+class b { int n = 1; }
+resource c { int n = 1; destruct { echo "closed\n"; } }
+a x = a(n: 1);
+a y = x;
+y.n = 2;
+b p = new b();
+b q = p;
+q.n = 2;
+echo x.n, " ", y.n, " ", p.n, " ";
+c r = new c();

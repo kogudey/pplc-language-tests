@@ -1,0 +1,6 @@
+// rule: 11.11-12
+// error 5: methods
+import std.json;
+shared class a { public int n = 1; }
+string s = try json.encode(new a());
+echo s;

@@ -1,0 +1,7 @@
+// rule: 3.12-3
+// error 7: wage
+@rule.range(0, 10) type salary = int;
+@rule.range(0, 10) type wage = int;
+salary a = 1;
+array<salary> b = [a];
+array<wage> c = b;

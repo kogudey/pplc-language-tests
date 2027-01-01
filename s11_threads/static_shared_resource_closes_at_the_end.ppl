@@ -1,0 +1,8 @@
+// rule: 11.4-8
+// out: 2 closed
+resource res { int n = 1; destruct { echo "closed\n"; } }
+static shared res one = new res();
+fn work() { lock one { one.n += 1; } }
+thread<void> t = spawn work();
+wait t;
+lock one { echo one.n, " "; }

@@ -1,0 +1,10 @@
+// rule: 8.3-5 8.3-6 8.3-7 8.4-1
+// out: 1 text not_found 7 loading
+error record not_found { int id; }
+fn text(): string { echo "text "; return "loading"; }
+fn get(int n): int|not_found { return n == 1 ? 1 : not_found(id: 7, message: "none"); }
+fn load(int n): !int { return try get(n) wrap text(); }
+!int a = load(1);
+echo a is int ? a : 0, " ";
+!int b = load(2);
+if (b is not_found) { echo "not_found ", b.id, " ", b.message, "\n"; }

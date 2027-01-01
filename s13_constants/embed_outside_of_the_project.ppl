@@ -1,0 +1,4 @@
+// rule: 13.1-10
+// error 3: outside
+@embed("../../../../../../../etc/hostname")
+const string text;

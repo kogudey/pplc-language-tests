@@ -1,0 +1,6 @@
+// rule: 10.6-2
+// error 6: cell
+class animal { }
+class cat extends animal { }
+class cell<T> { ?T item = null; }
+cell<animal> a = new cell<cat>();

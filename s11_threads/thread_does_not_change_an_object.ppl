@@ -1,0 +1,7 @@
+// rule: 11.1-4
+// error 6: change
+class box { int n = 1; }
+fn change(box b): int { b.n = 3; return b.n; }
+box b = new box();
+thread<int> t = spawn change(b);
+echo wait t;

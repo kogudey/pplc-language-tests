@@ -1,0 +1,6 @@
+// rule: 6.4-1
+// error 5: without returning
+fn sign(int n): int {
+    if (n > 0) { return 1; }
+}
+echo sign(1);

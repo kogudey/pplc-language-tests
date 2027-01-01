@@ -1,0 +1,4 @@
+// rule: 13.1-1 5.4-1
+// panic 3: overflow
+const int8 a = 100i8 + 100i8;
+echo a;

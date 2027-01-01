@@ -1,0 +1,17 @@
+// rule: 6.3-2 6.3-7
+// out: 1 closed 1 2 closed end
+import std.iter;
+resource cursor implements iter.iterator<int> {
+    private int at = 0;
+    fn next(): int|iter.end {
+        if (this.at == 2) { return iter.end(); }
+        this.at++;
+        return this.at;
+    }
+    destruct { echo "closed "; }
+}
+class table implements iter.iterable<int> { fn iterate(): iter.iterator<int> { return new cursor(); } }
+table t = new table();
+foreach (t as x) { echo x, " "; break; }
+foreach (t as x) { echo x, " "; }
+echo "end\n";

@@ -1,0 +1,8 @@
+// rule: 5.4-3
+// panic 4: overflow
+fn next(int n): int {
+    return n + 1;
+}
+int a = 9223372036854775807;
+@wrapping a = next(a);
+echo a;

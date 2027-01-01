@@ -1,0 +1,14 @@
+// rule: 12.1-1 12.2-5 12.2-10 12.2-30
+// out: 1 2 | 1 9 | xa xb
+class box { array<int> items = [1, 2]; }
+box a = new box();
+array<int> kept = a.items;
+try a.items[1] = 9;
+string s = "x";
+string t = s;
+s += "a";
+t += "b";
+foreach (kept as x) { echo x, " "; }
+echo "|";
+foreach (a.items as x) { echo " ", x; }
+echo " | ", s, " ", t, "\n";

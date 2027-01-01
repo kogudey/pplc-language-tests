@@ -1,0 +1,4 @@
+// rule: 6.2-2
+// out: two
+int n = 2;
+if (n == 1) { echo "one\n"; } else if (n == 2) { echo "two\n"; } elseif (n == 3) { echo "three\n"; }

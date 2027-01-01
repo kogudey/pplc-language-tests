@@ -1,0 +1,12 @@
+// rule: 4.4-1
+// out: 1.5 user 3 closed
+record latlng { float lat; float lng; }
+interface printable { fn describe(): string; }
+interface adder(int a, int b): int;
+class user implements printable { fn describe(): string { return "user"; } }
+resource file { destruct { echo "closed\n"; } }
+latlng l = latlng(lat: 1.5, lng: 2.5);
+printable p = new user();
+adder add = fn(int a, int b) => a + b;
+echo l.lat, " ", p.describe(), " ", add(1, 2), " ";
+file f = new file();

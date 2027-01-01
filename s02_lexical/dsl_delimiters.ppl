@@ -1,0 +1,10 @@
+// rule: 2.6-1 2.6-2
+// out: a
+// out: b :> c
+// out: d ]:> e
+// out: f \n {x}
+string a = <:txt a :>;
+string b = <:txt [ b :> c ]:>;
+string c = <:txt {{ d ]:> e }}:>;
+string d = <: f \n {x} :>;
+echo a.trim(), "\n", b.trim(), "\n", c.trim(), "\n", d.trim(), "\n";

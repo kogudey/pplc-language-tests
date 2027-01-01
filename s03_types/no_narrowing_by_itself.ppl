@@ -1,0 +1,8 @@
+// rule: 3.11-1
+// error 6: int8
+// error 7: uint64
+// error 8: float
+int a = 5;
+int8 b = a;
+uint64 c = a;
+float d = a;

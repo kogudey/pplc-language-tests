@@ -1,0 +1,10 @@
+// rule: 7.8-20 7.8-21
+// out: key "bob" not found
+// out: 36 40 0
+map<string, int> age = ["ada" => 36];
+if (v = age["bob"] is) {
+    int: echo v, "\n";
+    key_error: echo v.message, "\n";
+}
+age["bob"] = 40;
+if (age.has("bob")) { echo age.get("ada", 0), " ", age["bob"], " ", age.get("eve", 0), "\n"; }

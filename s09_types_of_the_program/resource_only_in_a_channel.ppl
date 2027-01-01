@@ -1,0 +1,8 @@
+// rule: 9.6-28
+// error 6: descriptor
+@rule.resource_only type descriptor = int;
+resource file {
+    private descriptor fd = descriptor(1);
+    private fn a() { channel<descriptor> c = channel<descriptor>(capacity: 1); }
+    destruct { }
+}

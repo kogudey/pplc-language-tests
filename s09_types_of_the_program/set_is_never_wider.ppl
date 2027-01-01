@@ -1,0 +1,7 @@
+// rule: 9.2-17
+// error 5: set
+// error 6: set
+class a {
+    private public(set) int x = 1;
+    public(set) int y = 1;
+}

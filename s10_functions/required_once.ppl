@@ -1,0 +1,6 @@
+// rule: 10.3-3
+// error 5: b
+// error 6: a
+fn f(int a, int b) { }
+f(1);
+f(1, 2, a: 3);

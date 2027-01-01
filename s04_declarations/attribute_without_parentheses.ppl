@@ -1,0 +1,12 @@
+// rule: 4.8-4 4.8-5
+// out: 1
+attribute record mark { string text = ""; }
+@mark
+record a { @mark int x; }
+@mark
+enum b { c; }
+@mark
+interface d { fn e(): int; }
+@mark
+fn f(): int { return 1; }
+echo f(), "\n";

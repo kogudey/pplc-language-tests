@@ -1,0 +1,4 @@
+// rule: 6.6-10
+// out: yes
+bool a = true;
+echo if ((a ? 1 : 2) ==) { 1: "yes"; default: "no"; }, "\n";

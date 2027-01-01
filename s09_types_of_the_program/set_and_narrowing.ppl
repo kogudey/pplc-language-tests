@@ -1,0 +1,12 @@
+// rule: 9.2-22
+// error 11: null
+class a {
+    private(set) ?string name = "x";
+    fn clear() { this.name = null; }
+}
+a o = new a();
+if (o.name is string) {
+    string s = o.name;
+    o.clear();
+    string t = o.name;
+}

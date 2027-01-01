@@ -1,0 +1,4 @@
+// rule: 5.17-6
+// error 4: `readonly`
+matrix<int> a = matrix(1, 1);
+a.rows = 2;

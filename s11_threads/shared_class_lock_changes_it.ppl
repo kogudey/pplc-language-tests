@@ -1,0 +1,8 @@
+// rule: 11.11-6
+// error 7: another object
+// error 8: lock read
+shared class a { fn f(): int { return 1; } }
+shared a x = new a();
+lock (x) {
+    x = new a(); }
+lock read x { echo x.f(); }

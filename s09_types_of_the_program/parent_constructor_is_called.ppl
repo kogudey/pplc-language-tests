@@ -1,0 +1,4 @@
+// rule: 9.3-7
+// error 4: parent.construct
+class a { construct(int n) { } }
+class b extends a { construct() { echo "a"; } }

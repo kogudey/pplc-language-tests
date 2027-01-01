@@ -1,0 +1,5 @@
+// rule: 13.1-14
+// error 4: size
+record config { string name; bool size; }
+@embed("_data/size.json")
+const config conf;

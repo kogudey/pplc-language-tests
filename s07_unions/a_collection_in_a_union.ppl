@@ -1,0 +1,12 @@
+// rule: 7.2-16
+// out: 2 5
+// error 12: narrowed
+class box { public ?array<int> list = null; }
+box b = new box();
+b.list = [];
+b.list.push(1);
+b.list.push(2);
+echo b.list.length, " ";
+try b.list[0] = 5;
+echo try b.list[0], "\n";
+fn f(box c) { c.list.push(1); }

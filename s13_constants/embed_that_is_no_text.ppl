@@ -1,0 +1,4 @@
+// rule: 13.1-13
+// error 3: UTF-8
+@embed("_data/bad.bin")
+const string text;

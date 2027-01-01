@@ -1,0 +1,9 @@
+// rule: 9.8-3
+// out: a
+// panic 59: changed while a `foreach`
+resource db { string name = "a"; destruct { } }
+class user { construct(private readonly resource_list<db> all) { } fn drop() { this.all.clear(); } }
+resource_list<db> all = new resource_list<db>();
+all.add(new db());
+user u = new user(all);
+foreach (all as d) { echo d.name, "\n"; u.drop(); }

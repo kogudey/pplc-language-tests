@@ -1,0 +1,6 @@
+// rule: 10.8-2
+// out: <x>
+interface named { fn name(): string; }
+class a implements named { fn name(): string { return "x"; } }
+extend named { fn tag(): string { return "<" + this.name() + ">"; } }
+echo new a().tag(), "\n";

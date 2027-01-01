@@ -1,0 +1,6 @@
+// rule: 6.3-1
+// out: 0a 1b x=1 y=2 h é 3 4 5
+foreach (["a", "b"] as i => s) { echo i, s, " "; }
+foreach (["x" => 1, "y" => 2] as k => v) { echo k, "=", v, " "; }
+foreach ("hé" as c) { echo c, " "; }
+foreach (range(3, 5) as n) { echo n, n == 5 ? "\n" : " "; }

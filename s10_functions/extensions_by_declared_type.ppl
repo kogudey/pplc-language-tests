@@ -1,0 +1,9 @@
+// rule: 10.8-6
+// out: animal cat
+class animal { }
+class cat extends animal { }
+extend animal { fn kind(): string { return "animal"; } }
+extend cat { fn sort(): string { return "cat"; } }
+animal a = new cat();
+cat c = new cat();
+echo a.kind(), " ", c.sort(), "\n";

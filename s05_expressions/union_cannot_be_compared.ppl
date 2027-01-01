@@ -1,0 +1,7 @@
+// rule: 5.5-3 7.1-6
+// error 7: narrowed
+fn maybe(): ?int {
+    return 1;
+}
+?int a = maybe();
+echo a == 1;

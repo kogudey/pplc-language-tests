@@ -1,0 +1,9 @@
+// rule: 9.2-20
+// error 5: set
+// error 7: set
+// error 8: readonly
+record a { private(set) int x = 1; }
+class b {
+    private(set) static int y = 1;
+    private(set) readonly int z = 1;
+}

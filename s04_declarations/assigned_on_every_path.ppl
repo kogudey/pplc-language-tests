@@ -1,0 +1,10 @@
+// rule: 4.1-2
+// out: 1
+fn yes(): bool { return true; }
+int a;
+if (yes()) {
+    a = 1;
+} else {
+    a = 2;
+}
+echo a, "\n";

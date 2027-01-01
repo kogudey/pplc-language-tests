@@ -1,0 +1,7 @@
+// rule: 4.1-4
+// error 5: a
+fn f(int a) {
+    if (a > 0) {
+        int a = 2;
+    }
+}

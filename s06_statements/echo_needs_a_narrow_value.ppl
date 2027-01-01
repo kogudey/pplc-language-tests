@@ -1,0 +1,4 @@
+// rule: 6.5-1 7.1-6
+// error 4: narrowed
+fn maybe(): ?int { return 1; }
+echo maybe();

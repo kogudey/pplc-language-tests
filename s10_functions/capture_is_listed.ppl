@@ -1,0 +1,4 @@
+// rule: 10.4-2
+// error 4: base
+int base = 5;
+auto add = fn(int x): int { return x + base; };

@@ -1,0 +1,11 @@
+// rule: 7.2-6 7.2-7
+// error 9: next
+class node { public ?node next = null; int n = 1; }
+fn f(node a, node b) {
+    if (a.next is node) {
+        b.next = new node();
+        echo a.next.n;
+        b.next = null;
+        echo a.next.n;
+    }
+}

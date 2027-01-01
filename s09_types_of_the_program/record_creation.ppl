@@ -1,0 +1,5 @@
+// rule: 9.1-10 5.10-2
+// out: true a 1
+record patch { ??string email; string name; int version = 1; }
+patch p = patch(name: "a");
+echo p.email is undefined, " ", p.name, " ", p.version, "\n";

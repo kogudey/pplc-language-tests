@@ -1,0 +1,13 @@
+// rule: 5.16-2 5.16-5 5.15-2
+// error 9: `%`
+// error 10: `**`
+// error 11: `complex`
+// error 12: order
+// error 13: key
+record p { complex a; }
+complex z = complex(3.0, 4.0);
+echo z % z;
+echo z ** 2.0;
+complex32 n = z;
+echo [z].max();
+map<p, int> m = [];

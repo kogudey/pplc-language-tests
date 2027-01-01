@@ -1,0 +1,2 @@
+import _parts._odd;
+fn count(int n): int { return n == 0 ? 0 : 1 + _odd.count(n - 1); }

@@ -1,0 +1,5 @@
+// rule: 9.1-15
+// error 5: user
+class user { }
+record cell<A> { A first; }
+fn f(cell<user> p) { }

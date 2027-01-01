@@ -1,0 +1,7 @@
+// rule: 9.2-12
+// error 6: f
+class a { fn f(int x): ?int { return x; } fn g(): ?int { return 1; } }
+class b extends a {
+    fn g(): int { return 1; }
+    fn f(string x): ?int { return 1; }
+}

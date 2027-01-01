@@ -1,0 +1,18 @@
+// rule: 5.17-1 5.17-2 5.17-6
+// out: 8.4700 12.1000 18.1500 26.6200
+// out: -3.0+4.0i 1.0+2.0i
+// out: 5 2 4 6
+// out: 0 4 0.0 0 0
+matrix<decimal> d = matrix.of([[1.10, 2.20], [3.30, 4.40]]);
+matrix<decimal> p = d.dot(d);
+echo p[0, 0], " ", p[0, 1], " ", p[1, 0], " ", p[1, 1], "\n";
+auto z = matrix<complex>(1, 2);
+z[0, 1] = complex(1.0, 2.0);
+echo z.dot(z.transposed())[0, 0], " ", z.sum(), "\n";
+matrix<int32> k = matrix.of([[1, 2]]);
+matrix<int64> wide = k + matrix<int64>.of([[1, 2]]);
+matrix<int> tens = k.map(fn(int32 v) => int(v) + 4);
+echo k.dot(k.transposed())[0, 0], " ", wide[0, 0], " ", wide[0, 1], " ", tens[0, 1], "\n";
+matrix<float> none = matrix(0, 4);
+matrix<int> zero = matrix<int>(1, 0).dot(matrix(0, 2));
+echo none.rows, " ", none.cols, " ", none.sum(), " ", zero[0, 0], " ", zero[0, 1], "\n";

@@ -1,0 +1,4 @@
+// rule: 3.11-7
+// panic 4: int
+float x = 1.0e30;
+echo int(x);

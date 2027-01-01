@@ -1,0 +1,3 @@
+// rule: 4.8-1
+// error 3: cannot be generic
+attribute record note<T> { T x; }

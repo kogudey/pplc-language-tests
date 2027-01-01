@@ -1,0 +1,7 @@
+// rule: 3.6-1
+// out: 5 a
+interface adder(int a, int b): int;
+interface teller(): string;
+adder f = fn(int x, int y): int => x + y;
+teller t = fn(): string => "a";
+echo f(2, 3), " ", t(), "\n";

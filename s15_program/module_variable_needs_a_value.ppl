@@ -1,0 +1,3 @@
+// rule: 15.3-9
+// error 3: count
+static int count;

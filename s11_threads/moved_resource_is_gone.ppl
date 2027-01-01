@@ -1,0 +1,8 @@
+// rule: 11.1-3
+// error 7: move
+resource res { int n = 1; destruct { } }
+fn use_it(move res r) { }
+res r = new res();
+thread<void> t = spawn use_it(move r);
+echo r.n;
+wait t;

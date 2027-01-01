@@ -1,0 +1,4 @@
+// rule: 3.7-7
+// error 4: variable
+fn list(): array<int> { return [1]; }
+list().push(2);

@@ -1,0 +1,14 @@
+// rule: 5.4-6 5.4-7 5.4-8 5.4-9
+// out: add: the result does not fit in `int8`
+// out: 7
+// out: div: division by zero
+int8 a = 127i8;
+if (r = a.checked_add(1i8) is) {
+    int8: echo r, "\n";
+    overflow_error: echo r.message, "\n";
+}
+echo try 3.checked_add(4), "\n";
+if (r = 1.checked_div(0) is) {
+    int: echo r, "\n";
+    overflow_error: echo r.message, "\n";
+}

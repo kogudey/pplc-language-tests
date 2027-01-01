@@ -1,0 +1,5 @@
+// rule: 3.5-2
+// out: true false off
+enum state { on; off; }
+state s = state.on;
+echo s == state.on, " ", s == state.off, " ", if (s ==) { state.on: "off"; default: "on"; }, "\n";

@@ -1,0 +1,5 @@
+// rule: 3.2-7
+// out: 2 ü null
+string s = "\u{1F44D}\u{1F3FD}";
+string t = "grün";
+echo s.length, " ", t[2], " ", t.get(9) is null ? "null" : "", "\n";

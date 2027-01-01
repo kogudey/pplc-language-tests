@@ -1,0 +1,28 @@
+// rule: 6.3-2 6.3-7 6.3-11
+// out: 1 ~cursor ~cursor 1 ~cursor 12 | 3 end ~cursor ~rows
+import std.iter;
+resource cursor implements iter.iterator<int> {
+    private int at = 0; int most;
+    construct(int n) { this.most = n; }
+    fn next(): int|iter.end {
+        if (this.at == this.most) { return iter.end(); }
+        this.at++;
+        return this.at;
+    }
+    destruct { echo "~cursor "; }
+}
+resource rows implements iter.iterable<int> {
+    @holds(this) fn iterate(): cursor { return new cursor(1); }
+    destruct { echo "~rows\n"; }
+}
+fn first(rows r): int { foreach (r as x) { return x; } return 0; }
+rows r = new rows();
+foreach (r as x) { echo x, " "; }
+int one = first(r);
+echo one, " ";
+{ cursor other = new cursor(0); }
+cursor c = new cursor(3);
+foreach (c as x) { echo x; if (x == 2) { break; } }
+echo " | ";
+foreach (c as x) { echo x; }
+echo " end ";

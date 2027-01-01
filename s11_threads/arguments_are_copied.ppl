@@ -1,0 +1,7 @@
+// rule: 11.1-3
+// out: 2 3
+fn add(array<int> a): int { a.push(9); return a.length; }
+array<int> a = [1, 2];
+thread<int> t = spawn add(a);
+int n = wait t;
+echo a.length, " ", n, "\n";

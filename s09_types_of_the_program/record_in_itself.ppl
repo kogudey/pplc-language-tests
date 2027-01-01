@@ -1,0 +1,4 @@
+// rule: 9.1-7
+// error 3: itself
+record a { b inner; }
+record b { a outer; }

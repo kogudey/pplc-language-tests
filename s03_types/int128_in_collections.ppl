@@ -1,0 +1,12 @@
+// rule: 3.1-4
+// out: 2 true 3 1i
+map<int128, string> m = [];
+m[1i128 << 90] = "a";
+m[1] = "b";
+set<uint128> s = set();
+discard s.add(3);
+array<int128> a = [1i128 << 90, 3];
+a.sort();
+int small = 1;
+int128 wide = small;
+echo m.length, " ", s.has(3), " ", a.get(0) ?? 0, " ", wide, "i\n";

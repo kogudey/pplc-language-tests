@@ -1,0 +1,7 @@
+// rule: 3.12-13
+// error 6: salary
+@rule.range(1000, 100000) type salary = int;
+@rule.range(0, 10) type small = int;
+fn f(small s): salary {
+    return salary(s);
+}

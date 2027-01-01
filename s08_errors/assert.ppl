@@ -1,0 +1,4 @@
+// rule: 8.5-4 8.5-15
+// panic 4: a is not two
+int a = 1;
+assert(a == 2, "a is not two");

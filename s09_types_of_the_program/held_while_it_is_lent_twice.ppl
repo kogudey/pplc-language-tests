@@ -1,0 +1,9 @@
+// rule: 9.2-9 9.6-14
+// error 9: may be the same one
+resource result { destruct { } }
+resource db { fn exec(): int { return 1; } @holds(this, exec) fn query(): result { return new result(); } destruct { } }
+class row { construct(readonly db d) { } }
+fn both(db a, db b): int { result r = a.query(); return b.exec(); }
+db d = new db();
+row r = new row(d);
+echo both(r.d, d);

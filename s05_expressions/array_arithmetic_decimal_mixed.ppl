@@ -1,0 +1,6 @@
+// rule: 5.15-5
+// error 5: one type
+// error 6: `**`
+array<decimal> a = [0.1];
+array<decimal> b = a * float(a.length);
+array<decimal> c = a ** 2.0d;

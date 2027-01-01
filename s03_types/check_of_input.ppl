@@ -1,0 +1,6 @@
+// rule: 3.12-39
+// out: error 5
+import std.json;
+@rule.range(0, 9) type digit = int;
+record row { digit d; }
+echo json.decode('{"d": 12}', row) is error ? "error" : "", " ", (try json.decode('{"d": 5}', row)).d, "\n";

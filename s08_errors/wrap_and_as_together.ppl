@@ -1,0 +1,5 @@
+// rule: 8.3-15 8.3-17
+// error 5: wrap
+error record db_error { }
+fn low(): !int { return 1; }
+fn f(): !int { return try low() as db_error(message: "x") wrap "y"; }

@@ -1,0 +1,4 @@
+// rule: 11.11-5
+// error 4: shared
+shared class stats { fn count(): int { return 1; } }
+stats s = new stats();

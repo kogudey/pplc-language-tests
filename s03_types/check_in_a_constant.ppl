@@ -1,0 +1,5 @@
+// rule: 3.12-38
+// error 5: constant
+fn problem(string s): ?string { return null; }
+@rule.check(problem) type country = string;
+const country home = country("TR");

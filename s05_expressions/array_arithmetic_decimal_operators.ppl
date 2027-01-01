@@ -1,0 +1,10 @@
+// rule: 5.15-1 5.15-2 5.15-6 5.13-4 5.13-5
+// out: 0.20 1.6 1.4 -0.1 0.3 0.7500000 0.5
+// out: 21.8000 1.875 0.5 2.5
+array<decimal> a = [0.1, 0.20, 3.0];
+array<decimal> b = [1.5, 2.5, 0.5];
+foreach ([a * 2.0d, a + b, b - a, -a, a * 3, b / 2.0d, b % 1.0d] as i => x) { echo i > 0 ? " " : "", x.first() ?? 0.0; }
+echo "\n";
+a += b;
+a *= 2.0;
+echo a.dot(b), " ", b.product(), " ", b.min(), " ", b.max(), "\n";

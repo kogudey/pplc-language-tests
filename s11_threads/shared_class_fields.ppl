@@ -1,0 +1,6 @@
+// rule: 11.11-4 9.7-1
+// error 5: box
+class box { }
+shared class stats {
+    private box b = new box();
+}

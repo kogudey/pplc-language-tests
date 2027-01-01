@@ -1,0 +1,13 @@
+// rule: 9.2-6
+// out: closed
+// panic 7: db
+resource db { int n = 1; destruct { echo "closed\n"; } }
+class row {
+    construct(readonly db db) { }
+    fn get(): int { return this.db.n; }
+}
+fn make(): row {
+    db d = new db();
+    return new row(d);
+}
+echo make().get();

@@ -1,0 +1,7 @@
+// rule: 3.12-43
+// error 7: period
+record span { int start; int end; }
+fn in_order(span s): bool { return s.start <= s.end; }
+@rule.check(in_order) type period = span;
+period p = period(span(start: 1, end: 2));
+p.end = 0;

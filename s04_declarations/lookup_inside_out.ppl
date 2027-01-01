@@ -1,0 +1,6 @@
+// rule: 4.7-1
+// out: 5
+int x = 1;
+fn get(int y): int { return y; }
+echo get(5), "\n";
+discard x;

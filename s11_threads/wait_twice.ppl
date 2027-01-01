@@ -1,0 +1,6 @@
+// rule: 11.2-1
+// error 6: t
+fn one(): int { return 1; }
+thread<int> t = spawn one();
+echo wait t;
+echo wait t;

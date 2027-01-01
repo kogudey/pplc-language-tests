@@ -1,0 +1,6 @@
+// rule: 10.8-5
+// warning 5: name
+// out: own
+class a { fn name(): string { return "own\n"; } }
+extend a { fn name(): string { return "extension"; } }
+echo new a().name();

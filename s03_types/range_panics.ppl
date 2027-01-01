@@ -1,0 +1,7 @@
+// rule: 3.12-12 3.12-13
+// panic 5: value 99999999 out of range 1000..100000 for `salary`
+@rule.range(1000, 100000) type salary = int;
+fn pay(int n): salary {
+    return salary(n);
+}
+echo pay(99999999);

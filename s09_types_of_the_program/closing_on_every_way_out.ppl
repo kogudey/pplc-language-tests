@@ -1,0 +1,15 @@
+// rule: 9.6-7 6.1-1
+// out: 1 closed 2 closed 3 closed end
+resource a { destruct { echo "closed "; } }
+fn f(int n): !int {
+    a x = new a();
+    echo n, " ";
+    if (n == 1) { return 1; }
+    if (n == 2) { return error("two"); }
+    return try f2();
+}
+fn f2(): !int { return error("three"); }
+discard f(1);
+discard f(2);
+discard f(3);
+echo "end\n";

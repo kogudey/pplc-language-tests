@@ -1,0 +1,4 @@
+// rule: 3.1-2
+// out: 1500 90
+duration d = 1s + 500ms;
+echo d.to_millis(), " ", (1m + 30s).to_millis() / 1000, "\n";

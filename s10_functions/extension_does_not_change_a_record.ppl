@@ -1,0 +1,4 @@
+// rule: 10.8-3
+// error 4: this
+record a { int n; }
+extend a { fn up() { this.n = 2; } }

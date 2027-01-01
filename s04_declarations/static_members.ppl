@@ -1,0 +1,16 @@
+// rule: 4.5-1 4.5-3 4.5-4
+// out: 1 2 12
+fn start(): int { return 10; }
+class user {
+    static int count = 0;
+    static readonly int base = start();
+    static int sum = 0;
+    static { user.sum = user.base + 2; }
+    construct() { user.count++; }
+}
+user a = new user();
+echo user.count, " ";
+user b = new user();
+echo user.count, " ", user.sum, "\n";
+discard a;
+discard b;

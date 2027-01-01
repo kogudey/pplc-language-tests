@@ -1,0 +1,6 @@
+// rule: 4.8-4
+// error 5: constant
+attribute record mark { string text = ""; }
+fn t(): string { return "a"; }
+@mark(text: t())
+fn f(): int { return 1; }

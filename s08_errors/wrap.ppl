@@ -1,0 +1,9 @@
+// rule: 8.3-5 8.3-7 8.4-2 8.4-3
+// out: loading 7: no row (7) true
+error record not_found { int id; }
+fn row(int id): int|not_found { return not_found(id: id, message: "no row"); }
+fn load(int id): int|not_found { return try row(id) wrap "loading {id}"; }
+if (r = load(7) is) {
+    int: echo r, "\n";
+    not_found: echo r.message, ": ", r.cause.contains("no row") ? "no row" : r.cause, " (", r.id, ") ", r.cause.contains("no row"), "\n";
+}

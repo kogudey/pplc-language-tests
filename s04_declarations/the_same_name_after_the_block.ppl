@@ -1,0 +1,4 @@
+// rule: 4.1-4
+// out: 1 2
+{ int a = 1; echo a, " "; }
+{ int a = 2; echo a, "\n"; }

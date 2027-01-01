@@ -1,0 +1,7 @@
+// rule: 3.12-25 3.12-28
+// error 6: phone
+// error 7: months
+@rule.length(7, 20) type phone = string;
+@rule.length(1, 12) type months = array<int>;
+phone p = "123456";
+months m = [];

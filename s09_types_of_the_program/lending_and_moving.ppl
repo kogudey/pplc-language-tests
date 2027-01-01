@@ -1,0 +1,10 @@
+// rule: 9.6-5 9.6-6 9.6-7
+// out: 1 1 closed after
+resource a { int n = 1; destruct { echo "closed "; } }
+fn look(a x): int { return x.n; }
+fn take(move a x) { echo x.n, " "; }
+fn make(): a { a x = new a(); return x; }
+a x = make();
+echo look(x), " ";
+take(move x);
+echo "after\n";

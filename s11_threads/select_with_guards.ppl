@@ -1,0 +1,11 @@
+// rule: 11.8-5 11.8-6
+// out: value sent
+fn value(): int { echo "value "; return 1; }
+fn never(): int { echo "never "; return 1; }
+channel<int> a = channel<int>(capacity: 1);
+channel<int> b = channel<int>(capacity: 1);
+bool yes = true;
+select {
+    if (!yes) a.send(never()): echo "?";
+    if (yes) b.send(value()): echo "sent\n";
+}

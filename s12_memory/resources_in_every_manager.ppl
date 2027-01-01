@@ -1,0 +1,12 @@
+// rule: 12.7-1 12.7-5 12.1-1
+// out: a b1 b2 c 
+resource res { string name; construct(string n) { this.name = n; } destruct { echo this.name, " "; } }
+class box { construct(readonly res r) { } }
+fn f(): int {
+    res r = new res("a");
+    box b = new box(r);
+    return b.r.name.length;
+}
+discard f();
+for (int i = 1; i <= 2; i++) { res r = new res("b" + i); }
+res c = new res("c");

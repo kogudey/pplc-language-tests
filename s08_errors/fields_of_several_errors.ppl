@@ -1,0 +1,7 @@
+// rule: 8.1-7
+// out: b 4
+error record a_error { int id; }
+error record b_error { }
+fn f(): int|a_error|b_error { return b_error(message: "b"); }
+auto r = f(); 
+if (!(r is int)) { echo r.message, " ", r.function.length + r.line - r.line + 3, "\n"; }

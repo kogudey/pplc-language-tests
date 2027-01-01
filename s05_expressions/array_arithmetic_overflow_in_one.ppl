@@ -1,0 +1,7 @@
+// rule: 5.15-7 5.4-1
+// out: 0 127
+// panic 7: overflow
+array<int8> a = [127, 0, -128];
+array<int8> b = [-127, 1, 127];
+echo (a + b).first() ?? 1, " ", (a - [0, 0, 0]).first() ?? 1, "\n";
+array<int8> c = a + 1;

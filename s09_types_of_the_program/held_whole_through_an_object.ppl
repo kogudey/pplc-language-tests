@@ -1,0 +1,21 @@
+// rule: 9.2-9 9.6-15
+// out: h ok 1
+// panic 12: held
+resource result { destruct { } }
+resource db {
+    string host = "h";
+    fn exec(): int { return 1; }
+    @holds(this, exec) fn query(): result { return new result(); }
+    destruct { }
+}
+resource app { db d = new db(); fn run(): int { return this.d.exec(); } destruct { } }
+class view { construct(readonly app a) { } fn host(): string { return this.a.d.host; } fn run(): int { return this.a.run(); } }
+app a = new app();
+view v = new view(a);
+{
+    result r = a.d.query();
+    echo v.host(), " ok ";
+}
+echo v.run(), "\n";
+result r = a.d.query();
+echo v.run();

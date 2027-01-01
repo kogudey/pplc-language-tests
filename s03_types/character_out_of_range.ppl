@@ -1,0 +1,5 @@
+// rule: 3.2-7
+// panic 5: out of range
+string s = "abc";
+int i = s.length;
+echo s[i];

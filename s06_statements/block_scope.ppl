@@ -1,0 +1,6 @@
+// rule: 6.1-1
+// error 6: unknown name `x`
+{
+    int x = 1;
+}
+echo x;

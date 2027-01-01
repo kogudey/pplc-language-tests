@@ -1,0 +1,8 @@
+// rule: 9.6-3 9.2-5
+// out: 4 closed
+abstract resource base { abstract fn n(): int; destruct { } }
+resource four extends base { fn n(): int { return 4; } destruct { echo "closed\n"; } }
+class user { construct(private readonly base b) { } fn n(): int { return this.b.n(); } }
+four f = new four();
+user u = new user(f);
+echo u.n(), " ";

@@ -1,0 +1,19 @@
+// rule: 9.2-2 9.2-11 9.2-13 9.2-14 9.4-1
+// out: user 1 of person ada, 1
+abstract class person {
+    construct(protected string name) { }
+    fn describe(): string { return "person {this.name}"; }
+    abstract fn id(): int;
+}
+interface printable { fn describe(): string; }
+final class user extends person implements printable {
+    public static int count = 0;
+    construct(private int number, string name) {
+        parent.construct(name);
+        user.count += 1;
+    }
+    fn id(): int { return this.number; }
+    fn describe(): string { return "user " + this.id() + " of " + parent.describe(); }
+}
+printable p = new user(number: 1, name: "ada");
+echo p.describe(), ", ", user.count, "\n";

@@ -1,0 +1,4 @@
+// rule: 3.12-10
+// error 4: salary
+@rule.range(1000, 100000) type salary = int;
+salary b = 99999999;

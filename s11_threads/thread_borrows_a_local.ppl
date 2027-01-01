@@ -1,0 +1,13 @@
+// rule: 11.3-2
+// error 12: t
+class box { int n = 1; }
+static ?box kept = null;
+fn read(box b): int { return b.n; }
+fn start(): thread<int> {
+    box b = new box();
+    kept = b;
+    return spawn read(b);
+}
+thread<int> t = start();
+if (kept is box) { kept.n = 2; }
+echo wait t;

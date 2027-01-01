@@ -1,0 +1,4 @@
+// rule: 6.6-9
+// error 4: value
+int n = 1;
+if (n ==) { 1: echo "a"; default: {} } * 2;

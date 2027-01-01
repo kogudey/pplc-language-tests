@@ -1,0 +1,4 @@
+// rule: 5.17-6 8.5-8
+// panic 4: 3 rows
+matrix<float> a = matrix(2, 3);
+echo a.dot(a).rows;

@@ -1,0 +1,6 @@
+// rule: 3.12-22
+// out: 7
+@rule.range(-100, 100) type part = int32;
+extern c { fn abs(cint n): cint; }
+part p = -7;
+echo abs(p), "\n";

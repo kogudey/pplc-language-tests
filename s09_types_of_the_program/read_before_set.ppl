@@ -1,0 +1,6 @@
+// rule: 9.3-8
+// error 5: x
+class a {
+    int x;
+    construct() { int y = this.x; this.x = y; }
+}

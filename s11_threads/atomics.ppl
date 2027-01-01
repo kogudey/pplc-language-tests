@@ -1,0 +1,8 @@
+// rule: 11.6-1
+// out: 4000 true false 7
+atomic<int> n;
+fn work(atomic<int> n) { for (int i = 0; i < 1000; i++) { n.add(1); } }
+array<thread<void>> all = [];
+foreach (range(1, 4) as i) { all.push(spawn work(n)); }
+wait all;
+echo n.load(), " ", n.compare_exchange(4000, 7), " ", n.compare_exchange(4000, 8), " ", n.load(), "\n";

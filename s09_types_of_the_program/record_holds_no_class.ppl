@@ -1,0 +1,8 @@
+// rule: 9.1-1
+// error 6: user
+// error 7: user
+class user { }
+record a {
+    user u;
+    array<user> all = [];
+}

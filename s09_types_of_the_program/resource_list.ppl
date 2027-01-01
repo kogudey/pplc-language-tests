@@ -1,0 +1,15 @@
+// rule: 9.8-1 9.8-2 9.8-4
+// out: 2 a b | a closed b | b closed
+resource db {
+    string name;
+    construct(string n) { this.name = n; }
+    destruct { echo this.name, " closed"; }
+}
+resource_list<db> all = new resource_list<db>();
+all.add(new db("a"));
+all.add(new db("b"));
+echo all.length, " ";
+foreach (all as d) { echo d.name, " "; }
+echo "| ";
+discard all.remove(0);
+echo " ", (try all[0]).name, " | ";

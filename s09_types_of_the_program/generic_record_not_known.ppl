@@ -1,0 +1,10 @@
+// rule: 9.1-15
+// error 7: cannot work out `A`
+// error 8: takes 1 type argument
+// error 9: is generic
+// error 10: expected `string`
+record cell<A> { A first; int second = 0; }
+auto x = cell(second: 1);
+cell<int, int> a = cell<int>(first: 1);
+cell b = cell<int>(first: 1);
+cell<string> c = cell(first: 1);

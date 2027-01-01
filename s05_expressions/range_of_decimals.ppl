@@ -1,0 +1,6 @@
+// rule: 5.13-14
+// out: 5.00 error
+@rule.range(0, 100) type percent = decimal;
+percent p = 5.00;
+decimal d = 101;
+echo p, " ", percent.checked(d) is error ? "error" : "", "\n";

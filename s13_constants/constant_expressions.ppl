@@ -1,0 +1,11 @@
+// rule: 13-1 13.1-1 13.1-5
+// out: 21 true 2 ada off
+record point { int x; string s = "p"; }
+enum state { on; off; }
+const int a = 1 + 2 * 10;
+const bool b = a > 20 && !false;
+const array<string> admins = ["ada", "bob"];
+const map<string, point> points = ["a" => point(x: a)];
+const state s = state.off;
+echo a, " ", b, " ", admins.length, " ", admins.get(0) ?? "", " ", s == state.off ? "off" : "on", "\n";
+discard points;

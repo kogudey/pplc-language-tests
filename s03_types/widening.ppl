@@ -1,0 +1,10 @@
+// rule: 3.11-1
+// out: 5 6 1.5 7
+int8 a = 5;
+int32 b = a;
+uint8 c = 6;
+int16 d = c;
+float32 e = 1.5;
+float f = e;
+int|string g = 7;
+echo b, " ", d, " ", f, " ", g is int ? g : 0, "\n";

@@ -1,0 +1,8 @@
+// rule: 11.1-3 11.1-4
+// error 7: t
+class box { int n = 1; }
+fn read(box b): int { return b.n; }
+box b = new box();
+thread<int> t = spawn read(b);
+b.n = 2;
+echo wait t;

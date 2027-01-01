@@ -1,0 +1,8 @@
+// rule: 9.6-19 9.6-20
+// error 8: hold
+resource result { destruct { } }
+resource db { @holds(this) fn query(): result { return new result(); } destruct { } }
+resource box { construct(move result r) { this.r = move r; } result r; destruct { } }
+db d = new db();
+result r = d.query();
+box b = new box(move r);

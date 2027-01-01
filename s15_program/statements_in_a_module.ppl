@@ -1,0 +1,4 @@
+// rule: 15.3-1
+// error _statements.ppl 1: start file
+import _parts._statements;
+echo "a";

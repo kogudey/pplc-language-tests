@@ -1,0 +1,9 @@
+// rule: 3.12-15
+// out: 5 99 0 9
+@rule.range(0, 9) type digit = int;
+int n = 5;
+digit|range_error a = digit.checked(n);
+if (a is digit) { echo a; }
+n = 99;
+digit|range_error b = digit.checked(n);
+if (b is range_error) { echo " ", b.value, " ", b.min, " ", b.max, "\n"; }

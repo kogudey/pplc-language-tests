@@ -1,0 +1,12 @@
+// rule: 4.9-6 4.9-7 4.9-8
+// warning 5: title
+// warning 6: email
+class form {
+    @warn.unset public string title = "";
+    @warn.unused public string email = "";
+    @warn.unset public string name = "";
+}
+form f = new form();
+f.email = "a";
+f.name = "b";
+echo f.title, f.name;

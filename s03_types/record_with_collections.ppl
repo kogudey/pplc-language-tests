@@ -1,0 +1,7 @@
+// rule: 3.7-8
+// out: 1 2
+record list { array<int> items = []; }
+list a = list(items: [1]);
+list b = a;
+b.items.push(2);
+echo a.items.length, " ", b.items.length, "\n";

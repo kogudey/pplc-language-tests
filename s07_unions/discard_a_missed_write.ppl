@@ -1,0 +1,6 @@
+// rule: 7.8-3 6.8-1
+// out: 2
+array<int> a = [1, 2];
+int i = a.length;
+discard a[i] = 5;
+echo a.length, "\n";

@@ -1,0 +1,10 @@
+// rule: 9.2-18 9.2-21
+// error 8: b
+class a { construct(protected(set) int a, private(set) int b) { } }
+class c extends a {
+    construct() { parent.construct(1, 2); }
+    fn up() {
+        this.a = 2;
+        this.b = 2;
+    }
+}

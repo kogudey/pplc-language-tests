@@ -1,0 +1,8 @@
+// rule: 9.8-3
+// panic 62: while it is used
+resource db { fn call(fn(): void f) { f(); } destruct { } }
+class user { construct(private readonly resource_list<db> all) { } fn drop() { discard this.all.remove(0); } }
+resource_list<db> all = new resource_list<db>();
+all.add(new db());
+user u = new user(all);
+(try all[0]).call(fn() => u.drop());

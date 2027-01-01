@@ -1,0 +1,5 @@
+// rule: 5.16-1 5.16-2 5.16-4 5.3-6
+// out: 5.0 3.0 4.0 6.0 9.0 true
+complex z = complex(3.0, 4.0);
+complex w = z * 2.0 + complex(0.0, 1.0);
+echo z.abs(), " ", z.re, " ", z.im, " ", w.re, " ", w.im, " ", z == z.conj().conj(), "\n";

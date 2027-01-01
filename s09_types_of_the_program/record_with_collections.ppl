@@ -1,0 +1,10 @@
+// rule: 9.1-2
+// out: true false 2
+record cart { map<string, int> items = []; set<int> ids = set(); }
+cart a = cart(items: ["x" => 1, "y" => 2], ids: set(1, 2));
+cart b = cart(items: ["y" => 2, "x" => 1], ids: set(2, 1));
+cart c = b;
+c.items["z"] = 3;
+map<cart, int> m = [a => 1];
+m[b] = 2;
+echo a == b, " ", b == c, " ", m.get(a, 0), "\n";

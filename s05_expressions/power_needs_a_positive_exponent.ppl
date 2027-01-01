@@ -1,0 +1,4 @@
+// rule: 5.3-3
+// panic 4: exponent
+int n = -1;
+echo 2 ** n;

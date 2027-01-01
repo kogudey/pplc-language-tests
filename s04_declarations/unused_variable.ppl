@@ -1,0 +1,9 @@
+// rule: 4.9-1 4.9-2
+// warning 5: `x` is declared but never used
+// warning 6: `y` is set but never read
+fn f() {
+    int x = 1;
+    int y;
+    y = 2;
+}
+f();

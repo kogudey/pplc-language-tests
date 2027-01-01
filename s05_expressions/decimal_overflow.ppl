@@ -1,0 +1,5 @@
+// rule: 5.13-6
+// panic 5: overflow
+decimal a = 99999999999999999999999999999999999999;
+echo a.checked_add(1) is error ? "" : "bad";
+echo a + 1;

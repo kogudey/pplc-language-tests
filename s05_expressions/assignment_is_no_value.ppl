@@ -1,0 +1,6 @@
+// rule: 5.2-1
+// error 4: expected
+int x = 0;
+if (x = 1) {
+    echo "no";
+}

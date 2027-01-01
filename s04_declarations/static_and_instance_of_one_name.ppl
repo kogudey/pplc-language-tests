@@ -1,0 +1,6 @@
+// rule: 4.5-2
+// error 5: count
+class user {
+    static int count = 0;
+    int count = 0;
+}

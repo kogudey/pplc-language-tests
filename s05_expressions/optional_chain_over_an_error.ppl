@@ -1,0 +1,5 @@
+// rule: 5.8-7
+// error 5: error
+class a { int n = 1; }
+fn f(): a|null|error { return null; }
+echo f()?.n ?? 0;

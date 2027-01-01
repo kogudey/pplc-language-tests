@@ -1,0 +1,6 @@
+// rule: 5.6-1 6.2-1
+// error 4: bool
+int n = 1;
+if (n) {
+    echo "no";
+}

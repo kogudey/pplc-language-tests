@@ -1,0 +1,6 @@
+// rule: 10.8-7
+// error 6: named
+interface named { fn name(): string; }
+class a { }
+extend a { fn name(): string { return ""; } }
+named n = new a();

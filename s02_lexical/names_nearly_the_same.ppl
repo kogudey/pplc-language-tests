@@ -1,0 +1,5 @@
+// rule: 2.2-9
+// error 4: user_name
+fn username(): int { return 1; }
+fn user_name(): int { return 2; }
+echo username() + user_name();

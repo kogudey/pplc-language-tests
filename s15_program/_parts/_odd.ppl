@@ -1,0 +1,2 @@
+import _parts._even;
+fn count(int n): int { return n == 0 ? 0 : 1 + _even.count(n - 1); }

@@ -1,0 +1,5 @@
+// rule: 5.3-4
+// out: true false
+float zero = 0.0;
+float inf = 1.0 / zero;
+echo inf > 1.0e300, " ", zero / zero == zero / zero, "\n";

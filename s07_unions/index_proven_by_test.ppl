@@ -1,0 +1,8 @@
+// rule: 7.8-9
+// out: 2 9
+array<int> a = [1, 2];
+if (a[1] is int) {
+    echo a[1], " ";
+    a[1] = 9;
+    echo a[1], "\n";
+}

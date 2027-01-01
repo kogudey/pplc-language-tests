@@ -1,0 +1,7 @@
+// rule: 9.2-5
+// error 6: close
+resource db { destruct { } }
+class row {
+    construct(readonly db db) { }
+    fn end() { close this.db; }
+}

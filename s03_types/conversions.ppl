@@ -1,0 +1,8 @@
+// rule: 3.11-2 3.11-3 3.11-7
+// out: 5.0 300 42 -2 12 error
+int n = 5;
+float x = -2.9;
+echo float(n), " ", int32(300), " ", string(42), " ", int(x), " ";
+!int a = int("12");
+!int b = int("1x");
+echo a is int ? a : 0, " ", b is error ? "error" : "", "\n";

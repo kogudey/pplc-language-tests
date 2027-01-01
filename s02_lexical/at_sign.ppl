@@ -1,0 +1,4 @@
+// rule: 2.5-3
+// error 3: @exhaustive
+@exhaustive
+int a = 1;

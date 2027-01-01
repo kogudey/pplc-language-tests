@@ -1,0 +1,10 @@
+// rule: 12.2-4 12.2-12 12.2-13 12.2-16
+// out: 1 2 3
+class box { construct(public int n) { } }
+class shelf { array<box> all = []; fn put(box b): box { this.all.push(b); return b; } }
+fn make(int n): box { return new box(n); }
+shelf s = new shelf();
+box a = s.put(make(1));
+auto f = fn(): int => a.n + 1;
+s.all.clear();
+echo a.n, " ", f(), " ", make(3).n, "\n";

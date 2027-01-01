@@ -1,0 +1,4 @@
+// rule: 4.9-4
+// out: ls
+string s = <:shell ls:>;
+echo s, "\n";

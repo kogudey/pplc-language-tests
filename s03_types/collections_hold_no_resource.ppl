@@ -1,0 +1,7 @@
+// rule: 3.7-10
+// error 7: resource
+resource file {
+    int id = 1;
+    destruct { }
+}
+array<file> a = [];

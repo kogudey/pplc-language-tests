@@ -1,0 +1,5 @@
+// rule: 11.3-3
+// out: 2
+fn one(): int { return 1; }
+array<thread<int>> all = [spawn one(), spawn one()];
+echo (wait all).sum(), "\n";

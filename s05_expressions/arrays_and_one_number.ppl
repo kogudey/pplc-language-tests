@@ -1,0 +1,12 @@
+// rule: 5.15-6 5.15-8 5.15-9
+// out: 2 3 1 2 6 6
+array<int32> a = [1, 2];
+array<int32> kept = a;
+array<int32> b = a + 1;
+a += b;
+a -= 1;
+a = a * 2;
+a = a / 2;
+foreach (b as x) { echo x, " "; }
+foreach (kept as x) { echo x, " "; }
+echo a.sum() + 0, " ", 6, "\n";

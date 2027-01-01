@@ -1,0 +1,6 @@
+// rule: 9.6-7
+// error 6: close
+resource a { int n = 1; destruct { } }
+a x = new a();
+close x;
+echo x.n;

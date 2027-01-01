@@ -1,0 +1,28 @@
+// rule: 11.4-8
+// out: 4 v100 400 401 true 5 n
+class cache {
+    private static shared map<string, string> pages = [];
+    public static atomic<int> puts;
+    static fn put(string k, string v) { cache.puts.add(1); lock cache.pages { cache.pages[k] = v; } }
+    static fn find(string k): string { lock read cache.pages { return cache.pages.get(k, "none"); } }
+    static fn size(): int { lock cache.pages { return cache.pages.length; } }
+}
+static shared array<int> all = [0];
+static shared ?string name = null;
+static atomic<bool> stop;
+fn work(int i) {
+    foreach (range(1, 100) as k) {
+        cache.put("k{i}", "v{k}");
+        lock (all, name) { all.push(i); name = "n"; }
+    }
+}
+fn give(shared array<int> x) { lock x { x = [1, 2, 3, 4, 5]; } }
+array<thread<void>> ts = [];
+foreach (range(1, 4) as i) { ts.push(spawn work(i)); }
+wait ts;
+echo cache.size(), " ", cache.find("k3"), " ", cache.puts.load(), " ";
+lock all { echo all.length, " "; }
+stop.store(true);
+echo stop.load(), " ";
+give(all);
+lock (name, all) { echo all.length, " ", name ?? "", "\n"; }

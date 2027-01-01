@@ -1,0 +1,6 @@
+// rule: 9.2-12 10.1-12
+// error 5: f
+class a {
+    fn f(int x) { }
+    fn f(string x) { }
+}

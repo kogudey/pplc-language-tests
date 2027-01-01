@@ -1,0 +1,4 @@
+// rule: 5.16-2
+// error 4: `<`
+complex z = complex(3.0, 4.0);
+echo z < z;

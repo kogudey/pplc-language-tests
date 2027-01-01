@@ -1,0 +1,17 @@
+// rule: 3.12-32 3.12-33 3.12-36 3.12-37
+// out: ada@x.de | is no address email | length_error
+fn email_problem(string s): ?string {
+    return s.contains("@") ? null : "is no address";
+}
+@rule.length(5, 240)
+@rule.check(email_problem)
+type email = string;
+string good = "ada@x.de";
+string bad = "ada.x.de";
+string short = "a";
+email a = email(good);
+echo a, " | ";
+auto b = email.checked(bad);
+if (b is check_error) { echo b.message, " ", b.type_name, " | "; }
+auto c = email.checked(short);
+echo c is length_error ? "length_error" : "", "\n";

@@ -1,0 +1,4 @@
+// rule: 10.8-4
+// out: a!
+import _parts._shout;
+echo "a".shout(), "\n";

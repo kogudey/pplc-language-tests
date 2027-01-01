@@ -1,0 +1,5 @@
+// rule: 3.12-11 3.12-14
+// error 5: salary
+@rule.range(1000, 100000) type salary = int;
+salary a = 10000;
+salary f = a + 1;

@@ -1,0 +1,6 @@
+// rule: 5.15-3
+// error 6: `<`
+array<int> a = [1];
+array<int> b = [1];
+echo a == b;
+echo a < b;

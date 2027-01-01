@@ -1,0 +1,6 @@
+// rule: 7.6-1 7.6-2
+// error 6: `int|string`
+fn give(): int|string { return 1; }
+int|string a = give();
+int|string|bool b = a;
+int|bool c = a;

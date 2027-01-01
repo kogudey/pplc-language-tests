@@ -1,0 +1,3 @@
+// rule: 3.1-7
+// error 3: atomic
+fn f(shared atomic<int128> n) { }

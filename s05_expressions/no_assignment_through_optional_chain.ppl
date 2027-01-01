@@ -1,0 +1,6 @@
+// rule: 5.8-8
+// error 6: `?.`
+class user { public string name = "Ada"; }
+fn find(): ?user { return null; }
+?user a = find();
+a?.name = "Bob";

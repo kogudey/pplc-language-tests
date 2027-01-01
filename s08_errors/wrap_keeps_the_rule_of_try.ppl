@@ -1,0 +1,6 @@
+// rule: 8.3-9
+// error 6: not_found
+error record not_found { int id; }
+error record db_error { }
+fn low(): int|not_found { return 1; }
+fn f(): int|db_error { return try low() wrap "x"; }

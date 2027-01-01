@@ -1,0 +1,6 @@
+// rule: 6.6-6
+// error 4: default
+int n = 1;
+if {
+    n == 1: echo "one";
+}

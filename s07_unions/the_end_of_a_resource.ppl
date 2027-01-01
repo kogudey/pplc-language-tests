@@ -1,0 +1,11 @@
+// rule: 7.2-9
+// error 9: name
+class box { public ?string name = "a"; }
+resource res { construct(private readonly box b) { } destruct { this.b.name = null; } }
+fn f(box b) {
+    res r = new res(b);
+    if (b.name is string) {
+        close r;
+        echo b.name.length;
+    }
+}

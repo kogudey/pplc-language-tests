@@ -1,0 +1,13 @@
+// rule: 11.4-8
+// error 9: only be changed inside a `lock`
+// error 10: only be used inside a `lock`
+// error 11: locked with `lock read`
+// error 12: locked twice
+// error 13: `plain` is not
+static shared array<int> all = [];
+static int plain = 0;
+all.push(1);
+echo all.length;
+lock read all { all.push(2); }
+lock (all, all) { }
+lock plain { }

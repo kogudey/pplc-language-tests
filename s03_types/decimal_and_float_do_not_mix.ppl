@@ -1,0 +1,4 @@
+// rule: 3.11-4
+// error 4: decimal
+float f = 1.5;
+decimal d = f;

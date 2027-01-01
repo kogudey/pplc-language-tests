@@ -1,0 +1,7 @@
+// rule: 5.8-2 5.8-3 7.1-4
+// out: 5 7 9
+fn give(?int n): ?int {
+    return n;
+}
+?int none = null;
+echo give(5) ?? 0, " ", give(null) ?? 7, " ", none ?? give(null) ?? 9, "\n";

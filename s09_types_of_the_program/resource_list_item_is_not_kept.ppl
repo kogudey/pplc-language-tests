@@ -1,0 +1,15 @@
+// rule: 9.8-5
+// error 10: cannot be kept
+// error 11: cannot be stored
+// error 12: cannot be closed
+// error 13: a thread cannot use it
+// error 15: is not assigned
+resource db { destruct { } }
+fn work(db d) { }
+resource_list<db> all = new resource_list<db>();
+db a = try all[0];
+foreach (all as d) { db b = d; }
+foreach (all as d) { close d; }
+thread<void> t = spawn work(try all[0]);
+wait t;
+all[0] = new db();

@@ -1,0 +1,4 @@
+// rule: 6.2-3
+// error 4: expected `{`
+int n = 1;
+if (n == 1) echo "no";

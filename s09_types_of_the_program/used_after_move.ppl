@@ -1,0 +1,6 @@
+// rule: 9.6-4
+// error 6: move
+resource a { int n = 1; destruct { } }
+a x = new a();
+a y = move x;
+echo x.n;

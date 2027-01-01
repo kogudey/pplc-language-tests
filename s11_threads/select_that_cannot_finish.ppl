@@ -1,0 +1,8 @@
+// rule: 11.8-5
+// panic 6: select
+fn no(): bool { return false; }
+channel<int> a = channel<int>(capacity: 1);
+echo "";
+select {
+    if (no()) a.send(1): echo "?";
+}

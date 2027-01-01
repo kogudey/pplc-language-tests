@@ -1,0 +1,21 @@
+// rule: 13.3-1 13.3-2 13.3-5 10.8-10
+// out: circle square | shape | r:float | area scaled | 2.0
+import std.reflect;
+abstract class shape { abstract fn area(): float; }
+class circle extends shape {
+    float r = 2.0;
+    fn area(): float { return this.r; }
+    fn scaled(float by): float { return by; }
+}
+class square extends shape { fn area(): float { return 1.0; } }
+extend circle { fn extra(): int { return 1; } }
+array<string> names = [];
+foreach (reflect.subclasses(shape) as c) { names.push(c.name.split(".").last() ?? ""); }
+names.sort();
+echo names.join(" "), " | ";
+reflect.type_info info = reflect.of(circle);
+echo info.parent?.name.split(".").last() ?? "", " | ";
+foreach (info.fields() as f) { echo f.name, ":", f.type_name; }
+echo " |";
+foreach (info.methods() as m) { echo " ", m.name; }
+echo " | ", new circle().area(), "\n";

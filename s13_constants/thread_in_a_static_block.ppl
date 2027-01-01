@@ -1,0 +1,8 @@
+// rule: 13.2-6
+// out: 5
+fn five(): int { return 5; }
+class a {
+    static int n = 0;
+    static { thread<int> t = spawn five(); a.n = wait t; }
+}
+echo a.n, "\n";

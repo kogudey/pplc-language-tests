@@ -1,0 +1,16 @@
+// rule: 10.2-1
+// out: 1 1 5 1
+class box { int n = 1; }
+fn number(int n) { n += 1; }
+fn list(array<int> a) { a.push(2); }
+fn change(box b) { b.n = 5; }
+fn other(box b) { b = new box(); b.n = 9; }
+int n = 1;
+array<int> a = [1];
+box b = new box();
+box c = new box();
+number(n);
+list(a);
+change(b);
+other(c);
+echo n, " ", a.length, " ", b.n, " ", c.n, "\n";

@@ -1,0 +1,4 @@
+// rule: 9.1-10
+// error 4: lng
+record latlng { float lat; float lng; }
+latlng a = latlng(lat: 1.0);

@@ -1,0 +1,11 @@
+// rule: 3.12-33 3.12-34
+// out: 6 is not even
+fn multiple(int of, string what, int n): ?string {
+    return n % of == 0 ? null : "is not " + what;
+}
+@rule.check(multiple, 2, "even") type even = int;
+int n = 6;
+echo even(n), " ";
+n = 7;
+auto e = even.checked(n);
+if (e is check_error) { echo e.message, "\n"; }

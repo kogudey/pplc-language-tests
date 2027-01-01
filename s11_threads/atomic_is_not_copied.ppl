@@ -1,0 +1,4 @@
+// rule: 11.6-1
+// error 4: atomic
+atomic<int> a;
+atomic<int> b = a;

@@ -1,0 +1,8 @@
+// rule: 5.4-5
+// error 7: index_error
+array<int> a = [1, 2, 3];
+int i = 0;
+if (i < a.length) {
+    @wrapping i = i * 31 + 7;
+    int n = a[i];
+}

@@ -1,0 +1,14 @@
+// rule: 9.6-3
+// error 9: nothing owns one
+// error 10: nothing owns one
+// error 12: is abstract
+// error 13: which is a class
+// error 14: which is a resource
+abstract resource base { destruct { } }
+resource child extends base { destruct { } }
+base b = new child();
+fn f(move base x) { }
+class c { }
+discard new base();
+resource r extends c { destruct { } }
+class d extends base { }

@@ -1,0 +1,6 @@
+// rule: 9.1-13
+// error 6: readonly
+record a { readonly int n; int m = 1; }
+a x = a(n: 1);
+x.m = 2;
+x.n = 2;

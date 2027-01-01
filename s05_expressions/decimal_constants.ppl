@@ -1,0 +1,5 @@
+// rule: 5.13-11
+// out: 1.20
+const decimal vat = 0.20d;
+const decimal with_vat = 1 + vat;
+echo with_vat, "\n";

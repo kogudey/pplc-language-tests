@@ -1,0 +1,5 @@
+// rule: 5.15-4
+// panic 5: length
+array<int> a = [1, 2];
+array<int> b = [1, 2, 3];
+echo (a + b).length;

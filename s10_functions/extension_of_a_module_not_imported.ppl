@@ -1,0 +1,5 @@
+// rule: 10.8-4
+// error 5: _shout
+import _parts._uses_shout;
+echo _uses_shout.text("a");
+echo "a".shout();

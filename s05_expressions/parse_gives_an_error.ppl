@@ -1,0 +1,3 @@
+// rule: 5.4-10
+// out: 12 error error
+echo int.parse("12") is error ? "" : "12", " ", int.parse("a") is error ? "error" : "", " ", int.parse("99999999999999999999") is error ? "error" : "", "\n";

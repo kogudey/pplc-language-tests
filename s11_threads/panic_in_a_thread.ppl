@@ -1,0 +1,8 @@
+// rule: 11.3-5 8.5-12
+// panic 4: stop
+import std.time;
+fn bad() { panic("stop"); }
+thread<void> t = spawn bad();
+time.sleep(5s);
+echo "never";
+wait t;

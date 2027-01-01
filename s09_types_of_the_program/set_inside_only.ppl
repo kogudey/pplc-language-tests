@@ -1,0 +1,20 @@
+// rule: 9.2-15 9.2-16 9.2-18 9.2-19
+// error 16: total
+// error 17: items
+// error 18: items
+// error 19: place
+// error 20: total
+record point { int x; }
+class order {
+    private(set) array<int> items = [1];
+    private(set) int total = 0;
+    private(set) point place = point(x: 1);
+    fn add(int n) { this.items.push(n); this.total++; }
+}
+order o = new order();
+echo o.total;
+o.total = 5;
+o.items.push(1);
+discard o.items[0] = 2;
+o.place.x = 2;
+o.total++;

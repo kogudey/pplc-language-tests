@@ -1,0 +1,10 @@
+// rule: 11.4-8
+// error 7: begin with an object
+// error 9: reachable without its `lock`
+// error 10: reachable without its `lock`
+class obj { public int n = 0; }
+class other { public static obj plain = new obj(); }
+static shared obj a = other.plain;
+static shared array<obj> reg = [];
+fn put(obj o) { lock reg { reg.push(o); } }
+fn leak(): obj { lock reg { obj x = reg.get(0) ?? new obj(); return x; } }

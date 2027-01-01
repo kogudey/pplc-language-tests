@@ -1,0 +1,4 @@
+// rule: 13.1-16
+// error 3: hello.txt
+@embed("_data/hello.txt", max: 3)
+const bytes raw;

@@ -1,0 +1,8 @@
+// rule: 3.12-18
+// out: 9 8
+@rule.range(0, 9) type digit = int;
+digit d = 8;
+d++;
+echo d, " ";
+d--;
+echo d, "\n";

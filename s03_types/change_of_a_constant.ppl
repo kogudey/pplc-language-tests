@@ -1,0 +1,4 @@
+// rule: 3.7-7
+// error 4: constant
+const array<int> a = [3, 1];
+a.sort();

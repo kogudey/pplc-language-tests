@@ -1,0 +1,4 @@
+// rule: 13.2-7
+// error 4: readonly
+class a { static readonly array<int> all = [1]; }
+a.all.push(2);

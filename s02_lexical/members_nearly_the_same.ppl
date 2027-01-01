@@ -1,0 +1,6 @@
+// rule: 2.2-9
+// error 5: fetch_all
+class list {
+    fn fetchall(): int { return 1; }
+    fn fetch_all(): int { return 2; }
+}

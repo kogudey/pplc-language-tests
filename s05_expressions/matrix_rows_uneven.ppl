@@ -1,0 +1,4 @@
+// rule: 5.17-2 8.5-8
+// panic 4: row 1 has 1
+array<array<int>> rows = [[1, 2], [3]];
+echo matrix.of(rows).rows;

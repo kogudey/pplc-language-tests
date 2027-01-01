@@ -1,0 +1,5 @@
+// rule: 5.13-10 5.13-13
+// out: 1.5 1 2 1.0 true 0 4.0
+decimal none = 0;
+array<decimal> all = [1.5, 2.5];
+echo (-1.5d).abs(), " ", 1d.min(2d), " ", 1d.max(2d), " ", 0.5d.clamp(1.0d, 2.0d), " ", none.is_zero(), " ", none, " ", all.sum(), "\n";

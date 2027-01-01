@@ -1,0 +1,12 @@
+// rule: 9.6-31 9.6-33
+// error 8: `+`
+@rule.resource_only type descriptor = int;
+resource file {
+    private descriptor fd = descriptor(1);
+    fn f(): bool {
+        descriptor other = this.fd;
+        int n = int(other + other);
+        return other == this.fd;
+    }
+    destruct { }
+}
