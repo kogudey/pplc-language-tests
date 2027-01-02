@@ -1,0 +1,15 @@
+// rule: 5.15-12
+// out: 9223372036854775807
+// panic 15: overflow
+fn big(int at, int then): array<int> {
+    array<int> a = [];
+    for (int i = 0; i < 100; i++) {
+        a.push(i == at ? 9223372036854775807 : i == then ? 1 : i == then + 9 ? -1 : 0);
+    }
+    return a;
+}
+
+echo big(3, 200).sum(), "\n";
+
+// Too large in the middle only: the whole sum would fit.
+echo big(3, 70).sum();

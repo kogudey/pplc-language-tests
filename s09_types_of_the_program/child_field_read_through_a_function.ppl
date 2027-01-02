@@ -1,0 +1,34 @@
+// rule: 9.3-8
+// error 24: before `this.mine` is set
+class box {
+    int n = 1;
+}
+
+abstract class base {
+    construct() {
+        show(3, this);
+    }
+
+    abstract fn peek(): int;
+}
+
+fn show(int n, base b) {
+    if (n > 0) {
+        show(n - 1, b);
+    }
+    echo b.peek();
+}
+
+class child extends base {
+    box mine;
+    construct() {
+        parent.construct();
+        this.mine = new box();
+    }
+
+    fn peek(): int {
+        return this.mine.n;
+    }
+}
+
+child c = new child();

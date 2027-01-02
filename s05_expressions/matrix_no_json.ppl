@@ -1,0 +1,11 @@
+// rule: 5.17-7
+// error 9: matrix
+// error 10: matrix
+import std.json;
+
+matrix<float> m = matrix(2, 2);
+// Its rows have one.
+!string rows = json.encode([m.row(0), m.row(1)]);
+!string all = json.encode(m);
+echo m;
+echo rows is string, all is string;

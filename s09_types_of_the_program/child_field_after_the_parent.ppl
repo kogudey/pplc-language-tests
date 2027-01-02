@@ -1,0 +1,37 @@
+// rule: 9.3-8
+// out: 3 5
+// Somewhere a function value reads the field. The parent calls one too, but gives the new
+// object to nobody, so that cannot be the field of this one.
+class box {
+    int n = 1;
+}
+
+abstract class base {
+    int a = 0;
+
+    construct() {
+        this.a = twice(fn(): int => 1) + [1].map(fn(int i) => i).length;
+    }
+}
+
+class child extends base {
+    box mine;
+
+    construct() {
+        parent.construct();
+        this.mine = new box();
+        this.mine.n = 5;
+    }
+
+    fn peek(): int {
+        return this.mine.n;
+    }
+}
+
+fn twice(fn(): int f): int {
+    return f() + f();
+}
+
+child c = new child();
+fn(): int other = fn(): int => c.peek();
+echo c.a, " ", other(), "\n";

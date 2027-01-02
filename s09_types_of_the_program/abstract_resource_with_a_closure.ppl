@@ -1,0 +1,10 @@
+// rule: 9.6-3
+// out: 2
+abstract resource base {
+    int least = 2;
+    fn some(array<int> all): array<int> { return all.filter(fn(int n) => n >= this.least); }
+    destruct { }
+}
+resource child extends base { destruct { } }
+child c = new child();
+echo c.some([1, 2, 3]).length, "\n";

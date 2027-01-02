@@ -1,0 +1,27 @@
+// rule: 9.6-36
+// out: work
+// out: inner closes
+// out: base closes
+// out: done
+abstract resource base {
+    destruct { echo "base closes\n"; }
+}
+
+resource inner {
+    destruct { echo "inner closes\n"; }
+}
+
+abstract resource middle extends base {}
+
+resource child extends middle {
+    int n = 1;
+    inner i = new inner();
+}
+
+fn go() {
+    child c = new child();
+    echo "work\n";
+}
+
+go();
+echo "done\n";

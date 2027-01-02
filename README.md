@@ -1,12 +1,15 @@
 # The tests of the language PPL
 
+The tests of [PPL](https://github.com/kogudey/phyre-lang). The commands below expect its repository in the folder beside
+this one.
+
 Each file is a small program for one rule of the language, or a few that belong together. The rules
-are in `compiler/spec/language.md`, where each has a number such as ‹5.4-2›, and a test names those it
+are in `phyre-lang/spec/language.md`, where each has a number such as ‹5.4-2›, and a test names those it
 is for. Many tests are wrong programs, since what PPL refuses is as much a part of it as what it does.
 
     pplc run run.ppl                                        all tests, with the pplc on the PATH
-    pplc run run.ppl --pplc ../compiler/pplc unions         one compiler, and only some tests
-    pplc run run.ppl --rules ../compiler/spec/language.md   says how many rules have a test
+    pplc run run.ppl --pplc ../phyre-lang/pplc unions         one compiler, and only some tests
+    pplc run run.ppl --rules ../phyre-lang/spec/language.md   says how many rules have a test
     pplc run run.ppl --rules … --todo                       names the rules without one, and what waits
 
     pplc run run.ppl --with --release                       builds each with an option of pplc
@@ -28,7 +31,7 @@ has to happen:
 | `// warning 7: text` | It compiles, with this warning |
 | `// panic 7: text` | It stops with this panic at line 7 |
 | `// exit: 1`, `// stderr: text` | The exit code, and what standard error has |
-| `// todo: what` | Not built yet (`compiler/spec/status.md`). The test has to fail; when it passes, the run says so, and the line goes |
+| `// todo: what` | Not built yet (`phyre-lang/spec/status.md`). The test has to fail; when it passes, the run says so, and the line goes |
 
 A test is written from the text of the rule and not from what the compiler does. When the two differ,
 one of them is wrong, and that is what the tests are for. Texts of messages are given in part only,

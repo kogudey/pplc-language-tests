@@ -1,0 +1,32 @@
+// rule: 5.15-11
+// out: 0.0 1.0 | true true true
+
+// From the first to the last: 1e16 + 1 is 1e16 again.
+array<float> a = [1e16, 1.0, -1e16];
+echo a.sum(), " ", [1e16, -1e16, 1.0].sum(), " | ";
+
+// As a loop does it, to the last digit, for lengths that fill several at once and for the rest.
+bool sums = true;
+bool products = true;
+bool dots = true;
+foreach ([1, 7, 8, 31, 64, 1003] as n) {
+    array<float> x = [];
+    array<float> y = [];
+    for (int i = 0; i < n; i++) {
+        x.push(1.0 + 1.0 / float(i + 3));
+        y.push(1.0 - 0.1 / float(i * i + 7));
+    }
+    float s = 0.0;
+    float p = 1.0;
+    float d = 0.0;
+    foreach (x as i => v) {
+        float w = y.get(i) ?? 0.0;
+        s += v;
+        p *= w;
+        d += v * w;
+    }
+    sums = sums && x.sum() == s;
+    products = products && y.product() == p;
+    dots = dots && x.dot(y) == d;
+}
+echo sums, " ", products, " ", dots, "\n";

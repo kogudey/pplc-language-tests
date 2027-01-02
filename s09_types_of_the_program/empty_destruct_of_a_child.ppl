@@ -1,0 +1,28 @@
+// rule: 9.6-37
+// warning 9: needs no `destruct`
+// out: says
+abstract resource base {
+    destruct {}
+}
+
+resource idle extends base {
+    destruct {}
+}
+
+resource says extends base {
+    destruct { echo "says\n"; }
+}
+
+resource thought extends base {
+    destruct {
+        // Nothing, on purpose.
+    }
+}
+
+fn go() {
+    idle i = new idle();
+    says s = new says();
+    thought t = new thought();
+}
+
+go();

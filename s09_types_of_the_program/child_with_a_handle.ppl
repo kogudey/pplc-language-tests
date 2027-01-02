@@ -1,0 +1,20 @@
+// rule: 9.6-36
+// error 14: `h`
+// error 18: `p`
+unsafe;
+
+@rule.resource_only type handle = int;
+
+abstract resource base {
+    handle first = handle(0);
+
+    destruct {}
+}
+
+resource with_handle extends base {
+    handle h = handle(1);
+}
+
+resource with_pointer extends base {
+    cpointer p = cpointer(0);
+}
